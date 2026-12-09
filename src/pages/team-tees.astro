@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, WHATSAPP_USERNAME } from '../data/designs';
+
+// Team price per tee (owner 2026-12-09).
+const TEAM_PRICES = [
+  { qty: '10 or more tees', price: 15 },
+];
+const subject = encodeURIComponent('Team tees');
+const body = encodeURIComponent(
+  'Hi SidJam Studio,\n\nWe would like team tees.\n\nHow many tees:\nWhich design (or our own line):\nColors and sizes:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!'
+);
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi SidJam Studio, we would like team tees. How many: ... Design: ... Needed by: ...')}`;
+---
+<Base title="Team tees" description="Funny work tees for your whole team: offsites, holiday parties, Secret Santa and last days. Your own line or ours, heat-pressed by hand in Fremont, CA.">
+  <section class="page-head">
+    <span class="kicker">For teams and offices</span>
+    <h1>One joke. <em>The whole team.</em></h1>
+    <p class="lead">
+      Matching tees for offsites, holiday parties, launches and last days. Pick one of our lines
+      or send us your team's own inside joke, and we press every tee by hand in Fremont, CA.
+    </p>
+  </section>
+
+  <section class="studio-band how-band">
+    <div>
+      <span class="kicker">How it works</span>
+      <h2>Tell us the joke. We'll make it wearable.</h2>
+      <p>Most team orders are ready in about a week. Need it sooner? Ask, and we'll tell you honestly if we can.</p>
+    </div>
+    <ul class="roadmap">
+      <li><strong>1. Send the idea</strong><span>one of our designs, or your team's own line</span></li>
+      <li><strong>2. See a proof</strong><span>we send a mockup on your tee color before printing</span></li>
+      <li><strong>3. We press and deliver</strong><span>pickup, local delivery, or shipped anywhere in the US</span></li>
+    </ul>
+  </section>
+
+  <section class="pricing-info" id="prices">
+    <h2 class="section-title">Team prices</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Per tee</h3>
+        <div class="table-wrap">
+          <table class="price-table">
+            <thead><tr><th scope="col">Order</th><th scope="col">Price per tee</th></tr></thead>
+            <tbody>
+              {TEAM_PRICES.map((p) => <tr><td>{p.qty}</td><td><strong>${p.price}</strong></td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p>Front print on a classic crew-neck tee in black, white, charcoal or military green, sizes S to 3XL.
+          Mix sizes and colors freely. Your own line is included at no extra cost.</p>
+      </div>
+      <div class="info-card">
+        <h3>Ideas teams like</h3>
+        <ul>
+          <li>"Let's take this offline. Forever." for the meeting-heavy team</li>
+          <li>"Per my last email." for anyone in support or ops</li>
+          <li>A launch-day or offsite line with the date</li>
+          <li>A farewell tee for a coworker's last day</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Ask for a quote</h3>
+        <p>Tell us how many tees, the design, colors and sizes, and when you need them.</p>
+        <p><a class="btn primary" href={mailto}>Email us</a></p>
+        <p><a class="btn" href={wa} rel="noopener" target="_blank">WhatsApp {WHATSAPP_DISPLAY} (@{WHATSAPP_USERNAME})</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
