@@ -1,74 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-import { readingMinutes } from '../lib/reading';
-import { designs } from '../data/designs';
+import { designs, PRICE } from '../data/designs';
+import { humorTees } from '../data/humor-tees';
+import { LOCAL_AREA } from '../data/local-zips';
 
-const stories = (await getCollection('stories')).sort((a, b) => a.data.order - b.data.order);
-const [featured, ...rest] = stories;
-const plays = (await getCollection('plays')).sort((a, b) => a.data.order - b.data.order);
+const folkPicks = ['madhubani-streetwear', 'warli-peacock-mandala', 'kalamkari-tree-of-life'];
+const humorPicks = ['sounds-urgent-anyway', 'this-could-have-been-an-email', 'voted-most-reliable-by-me'];
+const collections = [
+  {
+    id: 'folk-art', accent: 'berry', title: 'Indian Folk Art', count: designs.length,
+    blurb: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude. On black or white tees.',
+    imgs: folkPicks.map((s) => ({ src: `/images/designs/${s}-black.jpg`, alt: `${designs.find((d) => d.slug === s)?.title} tee` })),
+  },
+  {
+    id: 'job-humor', accent: 'sun', title: 'Work & Job Humor', count: humorTees.length,
+    blurb: 'Sarcastic lines and animal coworkers about meetings, emails and deadlines. On black, white, charcoal or military green tees.',
+    imgs: humorPicks.map((s, i) => ({ src: `/images/humor/${s}-${['white', 'green', 'charcoal'][i]}.jpg`, alt: `${humorTees.find((t) => t.slug === s)?.title} tee` })),
+  },
+];
 ---
 <Base>
   <section class="hero">
     <div class="hero-copy">
-      <span class="kicker">An independent creative studio</span>
-      <h1>Stories that make kids<br /><em>laugh, wonder, and try.</em></h1>
+      <span class="kicker">Tees pressed by hand in Fremont, CA</span>
+      <h1>Folk art and office jokes,<br /><em>worn loud.</em></h1>
       <p class="lead">
-        SidJam Studio writes original stories for readers aged 5 to 13. They're funny
-        and a little chaotic, and each one hides an idea worth keeping: courage, honesty,
-        listening, money sense, or how a computer thinks.
+        SidJam Studio draws original tees in two collections: Indian folk art redrawn as streetwear, and
+        funny tees for the workday. Every tee is ${PRICE}, from either collection.
       </p>
       <div class="actions">
-        <a class="btn primary" href="/stories/">Read the stories</a>
-        <a class="btn ghost" href="/about/">About the studio</a>
+        <a class="btn primary" href="/designs/#folk-art">Shop Indian Folk Art</a>
+        <a class="btn ghost" href="/designs/#job-humor">Shop Work &amp; Job Humor</a>
       </div>
     </div>
-    <div class="hero-shelf" aria-hidden="true">
-      {stories.map((s, i) => (
-        <span class={`spine accent-${s.data.accent}`} style={`--i:${i}`}>
-          <span>{s.data.title}</span>
-        </span>
-      ))}
+    <div class="hero-tees" aria-hidden="true">
+      <img src="/images/designs/pattachitra-streetwear-black.jpg" alt="" width="1000" height="1000" />
+      <img src="/images/humor/im-fine-totally-fine-white.jpg" alt="" width="1000" height="1000" />
+      <img src="/images/humor/lets-circle-back-never-green.jpg" alt="" width="1000" height="1000" />
+      <img src="/images/designs/gond-face-white.jpg" alt="" width="1000" height="1000" />
     </div>
   </section>
 
-  <section class="featured">
-    <a class={`feature-card accent-${featured.data.accent}`} href={`/stories/${featured.id}/`}>
-      <span class="feature-emoji" aria-hidden="true">{featured.data.emoji}</span>
-      <div>
-        <span class="tag">Start here · Story {featured.data.order}</span>
-        <h2>{featured.data.title}</h2>
-        <p>{featured.data.blurb}</p>
-        <span class="meta">Ages {featured.data.ages} · {readingMinutes(featured.body)} min read · {featured.data.theme}</span>
-      </div>
-    </a>
-  </section>
-
-  <section>
-    <h2 class="section-title">More from the shelf</h2>
-    <div class="story-grid">
-      {rest.map((s) => (
-        <a class={`story-card accent-${s.data.accent}`} href={`/stories/${s.id}/`}>
-          <span class="story-emoji" aria-hidden="true">{s.data.emoji}</span>
-          <span class="tag">{s.data.theme}</span>
-          <h3>{s.data.title}</h3>
-          <p>{s.data.blurb}</p>
-          <span class="meta">Ages {s.data.ages} · {readingMinutes(s.body)} min read</span>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <section>
-    <h2 class="section-title">New: plays to perform</h2>
-    {plays.map((p) => (
-      <a class={`feature-card accent-${p.data.accent}`} href={`/plays/${p.id}/`}>
-        <span class="feature-emoji" aria-hidden="true">{p.data.emoji}</span>
-        <div>
-          <span class="tag">A {p.data.occasion} play · {p.data.runtime}</span>
-          <h2>{p.data.title}</h2>
-          <p>{p.data.blurb}</p>
-          <span class="meta">{p.data.cast}</span>
+  <section class="home-collections">
+    {collections.map((c) => (
+      <a class={`collection-card accent-${c.accent}`} href={`/designs/#${c.id}`}>
+        <div class="collection-strip">
+          {c.imgs.map((im) => <img src={im.src} alt={im.alt} loading="lazy" width="1000" height="1000" />)}
+        </div>
+        <div class="collection-card-body">
+          <span class="tag">{c.count} designs</span>
+          <h2>{c.title}</h2>
+          <p>{c.blurb}</p>
+          <span class="collection-cta">See the collection →</span>
         </div>
       </a>
     ))}
@@ -76,18 +59,17 @@ const plays = (await getCollection('plays')).sort((a, b) => a.data.order - b.dat
 
   <section class="studio-band">
     <div>
-      <span class="kicker">What's next</span>
-      <h2>Now live. More ventures later.</h2>
+      <span class="kicker">How it works</span>
+      <h2>Fill a basket, we press your tees.</h2>
       <p>
-        Stories, plays and Indian folk art designs are live. New ones are on the way, and the studio
-        will keep growing into other projects. Each new venture will get its own page here.
+        Pick your designs, colors and sizes, then send the order by WhatsApp or email. Every tee is printed as a
+        DTF transfer and heat-pressed by hand once your order comes in. Pickup in Fremont is free, and so is delivery to {LOCAL_AREA}.
       </p>
     </div>
     <ul class="roadmap">
-      <li class="live"><strong>Stories</strong><span>Live now · 5 stories</span></li>
-      <li class="live"><strong>Plays</strong><span>Live now · {plays.length} play</span></li>
-      <li class="live"><a href="/designs/"><strong>Designs</strong><span>Live now · {designs.length} designs</span></a></li>
-      <li><strong>New ventures</strong><span>Coming soon</span></li>
+      <li><strong>Every tee</strong><span>${PRICE}</span></li>
+      <li><strong>Pickup in Fremont</strong><span>free</span></li>
+      <li><strong>Local delivery</strong><span>free</span></li>
     </ul>
   </section>
 </Base>

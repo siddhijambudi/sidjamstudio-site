@@ -3,14 +3,12 @@ interface Props {
   title?: string;
   description?: string;
 }
-const { title, description = 'SidJam Studio — original stories for curious kids, and a home for the ideas that come next.' } = Astro.props;
+const { title, description = 'SidJam Studio: original tees heat-pressed by hand in Fremont, CA. Indian folk art streetwear and funny work and job humor tees.' } = Astro.props;
 const fullTitle = title ? `${title} · SidJam Studio` : 'SidJam Studio';
 const path = Astro.url.pathname;
 const nav = [
   { href: '/', label: 'Home' },
-  { href: '/stories/', label: 'Stories' },
-  { href: '/plays/', label: 'Plays' },
-  { href: '/designs/', label: 'Designs' },
+  { href: '/designs/', label: 'Shop tees' },
   { href: '/about/', label: 'About' },
 ];
 ---
@@ -28,7 +26,7 @@ const nav = [
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261122d" />
+  <link rel="stylesheet" href="/styles.css?v=20261203a" />
 </head>
 <body>
   <header class="topbar">
@@ -36,7 +34,7 @@ const nav = [
       <span class="brand-mark" aria-hidden="true">SJ</span>
       <span class="brand-copy">
         <strong>SidJam Studio</strong>
-        <small>Stories &amp; ideas, made with care</small>
+        <small>Tees pressed by hand in Fremont, CA</small>
       </span>
     </a>
     <nav>
@@ -53,18 +51,17 @@ const nav = [
   <footer class="footer">
     <div>
       <strong>SidJam Studio</strong>
-      <p>Original stories for curious kids — and more to come.</p>
+      <p>Indian folk art and job humor tees, pressed by hand in Fremont, CA.</p>
     </div>
     <div class="footer-links">
-      <a href="/stories/">All stories</a>
-      <a href="/plays/">Plays</a>
-      <a href="/designs/">Designs</a>
+      <a href="/designs/#folk-art">Indian Folk Art tees</a>
+      <a href="/designs/#job-humor">Work &amp; Job Humor tees</a>
       <a href="/about/">About the studio</a>
       <a href="/privacy/">Privacy</a>
       <a href="mailto:hello@sidjamstudio.com">hello@sidjamstudio.com</a>
       <a href="https://wa.me/14088005387" rel="noopener" target="_blank">WhatsApp +1 408 800 5387 (@SidJamStudio)</a>
     </div>
-    <p class="fine">© {new Date().getFullYear()} SidJam Studio. All rights reserved. Stories and other content may not be reproduced without permission.</p>
+    <p class="fine">© {new Date().getFullYear()} SidJam Studio. All rights reserved. Designs and other content may not be reproduced without permission.</p>
   </footer>
 </body>
 </html>

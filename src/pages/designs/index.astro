@@ -2,37 +2,48 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
-import { designs, mailtoFor, whatsappFor, CONTACT_EMAIL, ETSY_URL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, WHATSAPP_USERNAME, PRICING, BULK, SIZES, STRIPE_LINKS } from '../../data/designs';
+import { designs, mailtoFor, whatsappFor, CONTACT_EMAIL, ETSY_URL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, WHATSAPP_USERNAME, PRICE, SIZES, STRIPE_LINKS } from '../../data/designs';
 import { LOCAL_ZIPS, LOCAL_AREA } from '../../data/local-zips';
+import { humorTees, HUMOR_COLORS, HUMOR_SIZES, HUMOR_GROUPS } from '../../data/humor-tees';
 
 // Add a content hash to each mockup URL so browsers fetch a fresh copy whenever an image changes.
 const assetUrl = (path: string) => {
   const v = createHash('md5').update(readFileSync(`public/${path}`)).digest('hex').slice(0, 8);
   return `/${path}?v=${v}`;
 };
-const imgUrl = (slug: string, color: 'black' | 'white') => {
-  const file = `public/images/designs/${slug}-${color}.jpg`;
-  const v = createHash('md5').update(readFileSync(file)).digest('hex').slice(0, 8);
-  return `/images/designs/${slug}-${color}.jpg?v=${v}`;
-};
+const imgUrl = (dir: string, slug: string, color: string) => assetUrl(`images/${dir}/${slug}-${color}.jpg`);
+
+// Shown next to a tee in the basket and in the order message.
+const COLOR_LABELS: Record<string, string> = { black: 'black', white: 'white', charcoal: 'charcoal', green: 'military green' };
+
+interface Item { slug: string; title: string; tag: string; accent: string; group?: string; colors: readonly string[]; sizes: readonly string[]; imgs: Record<string, string> }
+const folkItems: Item[] = designs.map((d) => ({
+  slug: d.slug, title: d.title, tag: `${d.art} · ${d.region}`, accent: d.accent,
+  colors: ['black', 'white'], sizes: SIZES,
+  imgs: { black: imgUrl('designs', d.slug, 'black'), white: imgUrl('designs', d.slug, 'white') },
+}));
+const groupAccent: Record<string, string> = { animals: 'sun', quotes: 'sky', ai: 'grape' };
+const humorItems: Item[] = humorTees.map((t) => ({
+  slug: t.slug, title: t.title, tag: t.tag, accent: groupAccent[t.group], group: t.group,
+  colors: HUMOR_COLORS, sizes: HUMOR_SIZES,
+  imgs: Object.fromEntries(HUMOR_COLORS.map((c) => [c, imgUrl('humor', t.slug, c)])),
+}));
 ---
-<Base title="Designs" description="Indian folk art meets streetwear: original tee designs from SidJam Studio. Email us to order, or ask for a custom design.">
+<Base title="Tees" description="Original tees from SidJam Studio: Indian folk art redrawn as streetwear, and funny work and job humor tees. Heat-pressed by hand in Fremont, CA.">
   <section class="page-head">
-    <span class="kicker">Wearable art</span>
-    <h1>Indian folk art, <em>worn loud.</em></h1>
+    <span class="kicker">Two collections, one basket</span>
+    <h1>Tees with something <em>to say.</em></h1>
     <p class="lead">
-      Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude and
-      printed on black or white tees. See something you like? Email or WhatsApp us and we'll take it from there.
+      Indian folk art redrawn with a streetwear attitude, and funny tees for the workday.
+      Every tee is pressed by hand in Fremont, CA. Every tee is ${PRICE}, from either collection.
     </p>
+    <div class="collection-links">
+      <a class="collection-link accent-berry" href="#folk-art"><strong>Indian Folk Art</strong><span>{designs.length} designs · black or white tees</span></a>
+      <a class="collection-link accent-sun" href="#job-humor"><strong>Work &amp; Job Humor</strong><span>{humorTees.length} designs · 4 tee colors</span></a>
+    </div>
     <div class="price-pill" aria-label="Pricing">
-      <span><strong>1 tee</strong> ${PRICING.one}</span>
-      <span class="dot" aria-hidden="true">·</span>
-      <span><strong>2 tees</strong> ${PRICING.two}</span>
-      <span class="dot" aria-hidden="true">·</span>
-      <span><strong>3–9 tees</strong> ${BULK.each} each</span>
-      <span class="dot" aria-hidden="true">·</span>
-      <span><strong>{BULK.bigFrom}+ tees</strong> ${BULK.bigEach} each</span>
-      <span class="price-note">front print on a classic crew-neck tee · mix &amp; match designs and colors</span>
+      <span><strong>Every tee</strong> ${PRICE}</span>
+      <span class="price-note">front print on a classic crew-neck tee · any design, any color</span>
     </div>
     <div class="extras">
       <h2 class="extras-title">Costs a little more <span>message us for a quote</span></h2>
@@ -42,7 +53,6 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
         <li><strong>Custom design</strong><span>you bring the idea or photo, we draw it in folk-art style</span></li>
         <li><strong>Concept + design</strong><span>tell us the occasion or person, we come up with the idea and design it</span></li>
       </ul>
-      <p class="bulk-note"><strong>Ordering for family, a team or an event?</strong> 3 to 9 tees are ${BULK.each} each, {BULK.bigFrom} or more are ${BULK.bigEach} each. Just add them all to your basket.</p>
     </div>
     <div class="actions">
       <a class="btn primary" href={mailtoFor()}>Ask for a custom design</a>
@@ -52,58 +62,69 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
     <p class="contact-line">WhatsApp: <a href={whatsappFor()} rel="noopener" target="_blank">{WHATSAPP_DISPLAY}</a> · username <strong>@{WHATSAPP_USERNAME}</strong></p>
   </section>
 
+  {[
+    { id: 'folk-art', kicker: 'Collection 1', title: 'Indian Folk Art', items: folkItems,
+      intro: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude and printed on black or white tees.' },
+    { id: 'job-humor', kicker: 'Collection 2', title: 'Work & Job Humor', items: humorItems,
+      intro: 'Witty, sarcastic lines and animal coworkers about meetings, emails and deadlines, for anyone who works for a living. On black, white, charcoal or military green tees, sizes M and L.' },
+  ].map((c) => (
+    <section class="collection" id={c.id} aria-labelledby={`${c.id}-title`}>
+      <span class="kicker">{c.kicker}</span>
+      <h2 class="section-title" id={`${c.id}-title`}>{c.title}</h2>
+      <p class="collection-intro">{c.intro}</p>
+      {c.id === 'job-humor' && (
+        <div class="filter-chips" role="group" aria-label="Show tees">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span>{humorTees.length}</span></button>
+          {HUMOR_GROUPS.map((g) => (
+            <button type="button" class="chip" data-filter={g.key} aria-pressed="false">{g.label} <span>{humorTees.filter((t) => t.group === g.key).length}</span></button>
+          ))}
+        </div>
+      )}
+      <div class="design-grid">
+        {c.items.map((d) => (
+          <article class={`design-card accent-${d.accent}`} data-design data-slug={d.slug} data-title={d.title} data-group={d.group}>
+            <div class="design-img">
+              <img src={d.imgs[d.colors[0]]} alt={`${d.title} design on a ${COLOR_LABELS[d.colors[0]]} tee`} loading="lazy" width="1000" height="1000" {...Object.fromEntries(d.colors.map((col) => [`data-${col}`, d.imgs[col]]))} />
+            </div>
+            <div class="design-body">
+              <span class="tag">{d.tag}</span>
+              <h3>{d.title}</h3>
+              <div class="swatches" role="group" aria-label="Tee color">
+                {d.colors.map((col, i) => (
+                  <button type="button" class={`swatch ${col}`} data-color={col} data-label={COLOR_LABELS[col]} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Show on ${COLOR_LABELS[col]} tee`}></button>
+                ))}
+              </div>
+              <span class="design-price">${PRICE}</span>
+              <div class="size-row">
+                <label for={`size-${d.slug}`}>Size</label>
+                <select id={`size-${d.slug}`} class="size-select">
+                  {d.sizes.map((s) => <option value={s} selected={s === 'M'}>{s}</option>)}
+                </select>
+                <button type="button" class="btn primary small add-basket">Add to basket</button>
+              </div>
+              <a class="btn primary small" href={mailtoFor(d.title)}>Email us about this design</a>
+              <a class="btn whatsapp small" href={whatsappFor(d.title)} rel="noopener" target="_blank">WhatsApp us</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      {c.id === 'job-humor' && ETSY_URL && (
+        <p class="collection-note">Prefer Etsy? These tees are also in <a href={ETSY_URL} rel="noopener">our Etsy shop</a>.</p>
+      )}
+    </section>
+  ))}
+
   <section class="studio-band custom-band">
     <div>
-      <span class="kicker">Also from SidJam Studio</span>
-      <h2>Our Etsy shop: work &amp; job humor tees</h2>
+      <span class="kicker">Made just for you</span>
+      <h2>Want something of your own?</h2>
       <p>
-        Over on <a href={ETSY_URL} rel="noopener">our Etsy shop</a> we sell funny tees for the workday: witty, sarcastic lines and animal characters
-        about meetings, emails and deadlines, made for anyone who works for a living.
-        If you like one, email us the listing name at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we'll sort it out.
-      </p>
-      <p class="mix-note">
-        <strong>Mix and match with our Indian folk art designs, same prices.</strong> Etsy tees count together with the designs below:
-        ${PRICING.one} for 1, ${PRICING.two} for 2, ${BULK.each} each for 3 to {BULK.bigFrom - 1}, ${BULK.bigEach} each for {BULK.bigFrom} or more.
-        Add the folk art tees to your basket, then list your Etsy picks in the basket's “Etsy tees” box and we'll count them in.
-      </p>
-      <p>
-        We can also create a custom design from your idea, your family's story, or a favorite art form.
+        We can create a custom design from your idea, your family's story, a favorite art form, or a joke from your office.
       </p>
       <div class="actions">
-        {ETSY_URL && <a class="btn ghost" href={ETSY_URL} rel="noopener">Visit our Etsy shop</a>}
         <a class="btn primary" href={mailtoFor()}>Start a custom design</a>
+        <a class="btn whatsapp" href={whatsappFor()} rel="noopener" target="_blank">Chat on WhatsApp</a>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="section-title">The designs</h2>
-    <div class="design-grid">
-      {designs.map((d) => (
-        <article class={`design-card accent-${d.accent}`} data-design data-slug={d.slug} data-title={d.title}>
-          <div class="design-img">
-            <img src={imgUrl(d.slug, 'black')} alt={`${d.title} design on a black tee`} loading="lazy" width="1000" height="1000" data-black={imgUrl(d.slug, 'black')} data-white={imgUrl(d.slug, 'white')} />
-          </div>
-          <div class="design-body">
-            <span class="tag">{d.art} · {d.region}</span>
-            <h3>{d.title}</h3>
-            <div class="swatches" role="group" aria-label="Tee color">
-              <button type="button" class="swatch black" data-color="black" aria-pressed="true" aria-label="Show on black tee"></button>
-              <button type="button" class="swatch white" data-color="white" aria-pressed="false" aria-label="Show on white tee"></button>
-            </div>
-            <span class="design-price">${PRICING.one} · 2 for ${PRICING.two}</span>
-            <div class="size-row">
-              <label for={`size-${d.slug}`}>Size</label>
-              <select id={`size-${d.slug}`} class="size-select">
-                {SIZES.map((s) => <option value={s} selected={s === 'M'}>{s}</option>)}
-              </select>
-              <button type="button" class="btn primary small add-basket">Add to basket</button>
-            </div>
-            <a class="btn primary small" href={mailtoFor(d.title)}>Email us about this design</a>
-            <a class="btn whatsapp small" href={whatsappFor(d.title)} rel="noopener" target="_blank">WhatsApp us</a>
-          </div>
-        </article>
-      ))}
     </div>
   </section>
 
@@ -135,13 +156,13 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
       <span class="kicker">How ordering works</span>
       <h2>Fill your basket, send us the order.</h2>
       <p>
-        Tees are <strong>${PRICING.one} for one</strong> or <strong>${PRICING.two} for two</strong> (mix and match), ${BULK.each} each for 3 to 9 and ${BULK.bigEach} each for {BULK.bigFrom} or more, with free pickup or
+        Every tee is <strong>${PRICE}</strong>, with free pickup or
         local delivery in {LOCAL_AREA}, CA. Somewhere else? Send the order anyway and we'll quote shipping.
         Front + back prints, women's V-necks, custom designs and concept + design cost a little more; we'll quote you.
       </p>
     </div>
     <ul class="roadmap">
-      <li><strong>1. Add tees to your basket</strong><span>pick the design, color and size (S, M, L)</span></li>
+      <li><strong>1. Add tees to your basket</strong><span>pick the design, color and size</span></li>
       <li><strong>2. Send the order</strong><span>by WhatsApp or email · {WHATSAPP_DISPLAY} (@{WHATSAPP_USERNAME})</span></li>
       <li><strong>3. Pay and pick up</strong><span>{STRIPE_LINKS.one ? 'pay by card from the basket' : 'we reply with how to pay'} · pickup or local delivery</span></li>
     </ul>
@@ -156,14 +177,13 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
           <table class="price-table">
             <thead><tr><th scope="col">Tees</th><th scope="col">Price</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td><strong>${PRICING.one}</strong></td></tr>
-              <tr><td>2</td><td><strong>${PRICING.two}</strong> for both</td></tr>
-              <tr><td>3 to {BULK.bigFrom - 1}</td><td><strong>${BULK.each} each</strong> <span>(5 tees = ${5 * BULK.each})</span></td></tr>
-              <tr><td>{BULK.bigFrom} or more</td><td><strong>${BULK.bigEach} each</strong> <span>({BULK.bigFrom} tees = ${BULK.bigFrom * BULK.bigEach})</span></td></tr>
+              <tr><td>1</td><td><strong>${PRICE}</strong></td></tr>
+              <tr><td>2</td><td><strong>${2 * PRICE}</strong></td></tr>
+              <tr><td>5</td><td><strong>${5 * PRICE}</strong></td></tr>
             </tbody>
           </table>
         </div>
-        <p>Mix and match any designs, colors and sizes, including tees from <a href={ETSY_URL} rel="noopener">our Etsy shop</a>: the price depends only on how many tees you order. Add Etsy picks in the basket's “Etsy tees” box and they're counted in the total.
+        <p>Every tee is ${PRICE}, whatever the design, color or size, from either collection.
           Prices are for a front print on a classic crew-neck tee. Front + back prints, women's V-necks and custom designs are quoted separately.</p>
       </div>
       <div class="info-card">
@@ -175,7 +195,7 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
         <h3>Paying</h3>
         <p>Send us your order from the basket by WhatsApp or email. Every order gets a code like <strong class="nowrap">SJ-1234</strong> so we can match it up.</p>
         <p>{STRIPE_LINKS.one
-          ? `For 1 or 2 tees in our local area, you can pay by card straight from the basket. For bigger orders or shipping, we'll send you a card payment link for the exact total.`
+          ? `For 1 tee in our local area, you can pay by card straight from the basket. For more tees or shipping, we'll send you a card payment link for the exact total.`
           : `We'll reply with your total and how to pay.`}</p>
       </div>
     </div>
@@ -195,12 +215,6 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
     <p class="basket-empty" id="basket-empty">Your basket is empty. Pick a design, a color and a size, then press “Add to basket”.</p>
     <ul class="basket-items" id="basket-items"></ul>
     <div id="basket-body">
-      <p class="basket-note" id="basket-bulk" hidden></p>
-      <div class="basket-field">
-        <label for="basket-etsy">Etsy tees (optional)</label>
-        <textarea id="basket-etsy" rows="2" placeholder="One per line: listing name, color, size"></textarea>
-        <p class="basket-note">Adding tees from our Etsy shop? Same prices, counted in your total.</p>
-      </div>
       <fieldset class="basket-field">
         <legend>How you'll get it</legend>
         <label><input type="radio" name="handoff" value="pickup" checked /> Pickup in Fremont, CA (free)</label>
@@ -232,12 +246,12 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
     </div>
   </dialog>
 
-  <script is:inline define:vars={{ PRICING, BULK, STRIPE_LINKS, LOCAL_ZIPS, WHATSAPP_NUMBER, CONTACT_EMAIL }}>
+  <script is:inline define:vars={{ PRICE, STRIPE_LINKS, LOCAL_ZIPS, WHATSAPP_NUMBER, CONTACT_EMAIL }}>
     var KEY = 'sidjam-basket-v1';
-    var state = { items: [], code: '', handoff: 'pickup', zip: '', name: '', etsy: '', address: '' };
-    function etsyLines() { return (state.etsy || '').split('\n').map(function (l) { return l.trim(); }).filter(Boolean); }
-    function teeCount() { return state.items.length + etsyLines().length; }
+    var state = { items: [], code: '', handoff: 'pickup', zip: '', name: '', address: '' };
+    function teeCount() { return state.items.length; }
     try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && Array.isArray(saved.items)) state = Object.assign(state, saved); } catch (e) {}
+    delete state.etsy; // the old free-text "Etsy tees" box is gone: Etsy designs are now real listings
     function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
     function newCode() { return 'SJ-' + String(Math.floor(1000 + Math.random() * 9000)); }
     if (!state.code) state.code = newCode();
@@ -251,21 +265,19 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
       if (!/^\d{5}$/.test(state.zip)) return 'missing';
       return localSet[state.zip] ? 'local' : 'far';
     }
-    function eachFor(n) { return n >= BULK.bigFrom ? BULK.bigEach : BULK.each; }
-    function priceFor(n) { return n === 1 ? PRICING.one : n === 2 ? PRICING.two : n * eachFor(n); }
+    function priceFor(n) { return n * PRICE; }
 
     function orderText() {
       var n = teeCount(), zs = zipStatus(), price = priceFor(n);
       var lines = ['Hi SidJam Studio! New order ' + state.code + (state.name ? ' from ' + state.name : '') + ':', ''];
       state.items.forEach(function (it, i) { lines.push((i + 1) + '. ' + it.title + ' – ' + it.color + ' tee, size ' + it.size); });
-      etsyLines().forEach(function (l, i) { lines.push((state.items.length + i + 1) + '. Etsy: ' + l); });
       lines.push('');
       if (state.handoff === 'pickup') lines.push('Pickup in Fremont');
       else {
         lines.push('Delivery to: ' + (state.address || '').trim().replace(/\s*\n\s*/g, ', ') + ' ' + (state.zip || ''));
         if (zs === 'far') lines.push('(Outside local area – please quote shipping)');
       }
-      var priceLine = n >= BULK.from ? n + ' tees × $' + eachFor(n) + ' = $' + price : '$' + price;
+      var priceLine = n > 1 ? n + ' tees × $' + PRICE + ' = $' + price : '$' + price;
       if (zs === 'local') lines.push('Total: ' + priceLine);
       else lines.push('Tees: ' + priceLine + ' + shipping. Please send the total with shipping.');
       return lines.join('\n');
@@ -277,11 +289,6 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
       $('basket-count').textContent = n;
       $('basket-empty').hidden = state.items.length > 0;
       $('basket-body').hidden = state.items.length === 0;
-      var bulk = $('basket-bulk');
-      bulk.hidden = n < BULK.from;
-      bulk.textContent = n >= BULK.bigFrom
-        ? 'Bulk price: $' + BULK.bigEach + ' each for ' + BULK.bigFrom + ' or more tees.'
-        : 'Bulk price: $' + BULK.each + ' each for 3–9 tees. Add ' + (BULK.bigFrom - n) + ' more to get $' + BULK.bigEach + ' each.';
       $('zip-row').hidden = state.handoff !== 'delivery';
       $('basket-code').textContent = state.code;
 
@@ -307,7 +314,7 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
       else zm.textContent = 'Great, you are in our free local delivery area.';
 
       var total = $('basket-total');
-      var label = '$' + price + (n === 2 ? ' for 2 tees' : n >= BULK.from ? ' (' + n + ' × $' + eachFor(n) + ')' : '');
+      var label = '$' + price + (n > 1 ? ' (' + n + ' × $' + PRICE + ')' : '');
       total.textContent = zs === 'far' ? label + ' + shipping' : label;
 
       var text = orderText(), ready = zs !== 'missing' && !needAddress;
@@ -316,26 +323,31 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
       wa.href = ready ? 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text) : '#';
       em.href = ready ? 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Order ' + state.code) + '&body=' + encodeURIComponent(text) : '#';
 
-      var link = etsyLines().length ? '' : n === 1 ? STRIPE_LINKS.one : n === 2 ? STRIPE_LINKS.two : '';
-      var canPay = !!link && zs === 'local' && !needAddress;
+      var link = n === 1 ? STRIPE_LINKS.one : '';
+      var payable = !!link && zs === 'local' && !needAddress;
+      // The card button only appears after this exact order was sent by WhatsApp or email,
+      // so we always get the designs, sizes and address. Any later change hides it again.
+      var sent = payable && state.sentText === text;
       var pay = $('pay-now');
-      pay.hidden = !canPay;
-      if (canPay) pay.href = link + (link.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(state.code);
+      pay.hidden = !sent;
+      if (sent) pay.href = link + (link.indexOf('?') < 0 ? '?' : '&') + 'client_reference_id=' + encodeURIComponent(state.code);
       $('pay-msg').textContent = needAddress && zs !== 'missing'
         ? 'Add your street address above so we know where to deliver.'
-        : canPay
-        ? 'Send your order first, then pay. Your order code ' + state.code + ' links the two.'
-        : (n >= BULK.from || etsyLines().length) && zs === 'local' && STRIPE_LINKS.one
+        : sent
+        ? 'Thanks for sending your order ' + state.code + '. You can pay by card now.'
+        : payable
+        ? 'Send your order on WhatsApp or by email first. Then a "Pay now by card" button appears here.'
+        : n > 1 && zs === 'local' && STRIPE_LINKS.one
           ? 'Send us the order and we\'ll reply with a card payment link for $' + price + '.'
           : 'Send us the order and we\'ll reply with how to pay.';
     }
 
     document.querySelectorAll('[data-design]').forEach(function (card) {
       card.querySelector('.add-basket').addEventListener('click', function () {
-        var pressed = card.querySelector('.swatch[aria-pressed="true"]');
-        var color = pressed ? pressed.getAttribute('data-color') : 'black';
+        var pressed = card.querySelector('.swatch[aria-pressed="true"]') || card.querySelector('.swatch');
+        var key = pressed.getAttribute('data-color');
         var img = card.querySelector('img');
-        state.items.push({ slug: card.dataset.slug, title: card.dataset.title, color: color, size: card.querySelector('.size-select').value, img: img.getAttribute('data-' + color) });
+        state.items.push({ slug: card.dataset.slug, title: card.dataset.title, color: pressed.getAttribute('data-label'), size: card.querySelector('.size-select').value, img: img.getAttribute('data-' + key) });
         save(); render();
         if (!dlg.open) dlg.showModal();
       });
@@ -352,12 +364,13 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
     $('basket-zip').addEventListener('input', function (e) { state.zip = e.target.value.replace(/\D/g, '').slice(0, 5); e.target.value = state.zip; save(); render(); });
     $('basket-address').value = state.address || '';
     $('basket-address').addEventListener('input', function (e) { state.address = e.target.value; save(); render(); });
-    $('basket-etsy').value = state.etsy || '';
-    $('basket-etsy').addEventListener('input', function (e) { state.etsy = e.target.value; save(); render(); });
     $('basket-name').value = state.name;
     $('basket-name').addEventListener('input', function (e) { state.name = e.target.value.trim(); save(); render(); });
     ['send-whatsapp', 'send-email'].forEach(function (id) {
-      $(id).addEventListener('click', function (e) { if (this.getAttribute('aria-disabled') === 'true') { e.preventDefault(); (zipStatus() === 'missing' ? $('basket-zip') : $('basket-address')).focus(); } });
+      $(id).addEventListener('click', function (e) {
+        if (this.getAttribute('aria-disabled') === 'true') { e.preventDefault(); (zipStatus() === 'missing' ? $('basket-zip') : $('basket-address')).focus(); return; }
+        state.sentText = orderText(); save(); setTimeout(render, 0);
+      });
     });
     render();
   </script>
@@ -367,10 +380,20 @@ const imgUrl = (slug: string, color: 'black' | 'white') => {
       var img = card.querySelector('img');
       card.querySelectorAll('.swatch').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var c = btn.getAttribute('data-color');
-          img.src = img.getAttribute('data-' + c);
-          img.alt = img.alt.replace(/on a (black|white) tee/, 'on a ' + c + ' tee');
+          img.src = img.getAttribute('data-' + btn.getAttribute('data-color'));
+          img.alt = img.alt.replace(/on an? [a-z ]+ tee$/, 'on a ' + btn.getAttribute('data-label') + ' tee');
           card.querySelectorAll('.swatch').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        });
+      });
+    });
+    // Job humor filter chips: All / Animal coworkers / Sarcastic quotes / AI humor.
+    var chips = document.querySelectorAll('.filter-chips .chip');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var f = chip.getAttribute('data-filter');
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        document.querySelectorAll('#job-humor [data-design]').forEach(function (card) {
+          card.hidden = f !== 'all' && card.getAttribute('data-group') !== f;
         });
       });
     });

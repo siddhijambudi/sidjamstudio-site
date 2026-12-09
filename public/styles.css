@@ -416,3 +416,48 @@ h1 em { font-style: normal; color: var(--brand); }
   .video-band { grid-template-columns: minmax(0, 1fr); }
   .video-frame { max-width: 280px; }
 }
+
+/* Collections (Indian Folk Art / Work & Job Humor) */
+.swatch.charcoal { background: #4a4a4e; }
+.swatch.green { background: #5c6b4b; }
+.collection-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 20px; max-width: 760px; }
+.collection-link {
+  display: flex; flex-direction: column; gap: 2px; padding: 14px 18px 14px 22px; border-radius: var(--radius);
+  background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--accent); box-shadow: var(--shadow);
+  color: inherit; text-decoration: none;
+}
+.collection-link strong { font-family: var(--serif); font-size: 20px; }
+.collection-link span { color: var(--ink-soft); font-size: 15px; font-weight: 700; }
+.collection-link:hover strong { color: var(--accent); }
+.collection { margin-top: 56px; scroll-margin-top: 20px; }
+.collection .section-title { margin: 4px 0 8px; }
+.collection-intro { color: var(--ink-soft); max-width: 680px; margin: 0 0 20px; }
+.collection-note { margin-top: 18px; color: var(--ink-soft); }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.chip {
+  font: 800 15px var(--sans); padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  background: var(--card); color: var(--ink); border: 2px solid var(--line);
+}
+.chip span { color: var(--ink-soft); font-weight: 700; margin-left: 2px; }
+.chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip[aria-pressed='true'] span { color: inherit; opacity: .75; }
+.design-card[hidden] { display: none; }
+
+/* Home: tee hero + collection cards */
+.hero-tees { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hero-tees img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; box-shadow: var(--shadow); display: block; }
+.hero-tees img:nth-child(odd) { transform: rotate(-1.5deg); }
+.hero-tees img:nth-child(even) { transform: rotate(1.5deg); }
+.home-collections { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; margin-top: 24px; }
+.collection-card {
+  display: flex; flex-direction: column; text-decoration: none; color: inherit; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  border-top: 6px solid var(--accent); transition: transform .18s;
+}
+.collection-card:hover { transform: translateY(-3px); }
+.collection-strip { display: grid; grid-template-columns: repeat(3, 1fr); }
+.collection-strip img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; display: block; }
+.collection-card-body { padding: 20px 24px 24px; }
+.collection-card-body h2 { font-size: clamp(26px, 3.4vw, 34px); margin: 4px 0 8px; }
+.collection-card-body p { color: var(--ink-soft); margin: 0 0 12px; }
+.collection-cta { font-weight: 800; color: var(--accent); }

@@ -4,13 +4,13 @@ export const CONTACT_EMAIL = 'hello@sidjamstudio.com';
 export const WHATSAPP_NUMBER = '14088005387';
 export const WHATSAPP_DISPLAY = '+1 408 800 5387';
 export const WHATSAPP_USERNAME = 'SidJamStudio';
-export const PRICING = { one: 20, two: 35 };
+// Every tee is the same flat price, no multi-tee discounts.
+export const PRICE = 20;
 export const SIZES = ['S', 'M', 'L'] as const;
-// Bulk price per tee: 3–9 tees at $16 each, 10 or more at $14 each.
-export const BULK = { from: 3, each: 16, bigFrom: 10, bigEach: 14 };
 // Stripe Payment Links (Dashboard → Payment Links). Leave empty until the Stripe account is set up:
 // the basket then shows only "Send order" and we reply with how to pay.
-export const STRIPE_LINKS = { one: 'https://buy.stripe.com/4gM00i9kVcCgaYhgOB1ck00', two: 'https://buy.stripe.com/cNicN4eFf8m0d6p69X1ck01' };
+// Only the 1-tee ($20) link is used; for 2+ tees we send a card link for the exact total.
+export const STRIPE_LINKS = { one: 'https://buy.stripe.com/4gM00i9kVcCgaYhgOB1ck00' };
 // Paste the Etsy shop link here to show an "Etsy shop" button on the Designs page.
 export const ETSY_URL = 'https://www.etsy.com/shop/SidJamStudio';
 
@@ -44,14 +44,14 @@ export const designs: Design[] = [
 export function mailtoFor(title?: string): string {
   const subject = title ? `Design inquiry: ${title}` : 'Custom design inquiry';
   const body = title
-    ? `Hi SidJam Studio,\n\nI'm interested in the "${title}" design.\n\nTee color (black or white):\nTee style (crew neck or women's V-neck):\nPrint (front only or front + back):\nSize:\nQuantity:\n\nThanks!`
-    : `Hi SidJam Studio,\n\nI'd like a custom design.\n\nWhat I have in mind:\nTee color (black or white):\nTee style (crew neck or women's V-neck):\nPrint (front only or front + back):\nSize:\nQuantity:\n\nThanks!`;
+    ? `Hi SidJam Studio,\n\nI'm interested in the "${title}" design.\n\nTee color:\nTee style (crew neck or women's V-neck):\nPrint (front only or front + back):\nSize:\nQuantity:\n\nThanks!`
+    : `Hi SidJam Studio,\n\nI'd like a custom design.\n\nWhat I have in mind:\nTee color:\nTee style (crew neck or women's V-neck):\nPrint (front only or front + back):\nSize:\nQuantity:\n\nThanks!`;
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export function whatsappFor(title?: string): string {
   const text = title
-    ? `Hi SidJam Studio! I'm interested in the "${title}" design. Tee color (black or white): Tee style (crew neck or women's V-neck): Print (front only or front + back): Size: Quantity:`
+    ? `Hi SidJam Studio! I'm interested in the "${title}" design. Tee color: Tee style (crew neck or women's V-neck): Print (front only or front + back): Size: Quantity:`
     : `Hi SidJam Studio! I'd like to order a tee / ask about a custom design.`;
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 }
