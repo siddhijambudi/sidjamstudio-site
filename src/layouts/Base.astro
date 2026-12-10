@@ -30,6 +30,17 @@ const nav = [
   <link rel="stylesheet" href="/styles.css?v=20261203a" />
 </head>
 <body>
+  <!-- Etsy sale banner: shows Dec 11-31, 2026 only (owner 2026-12-09) -->
+  <a id="sale-banner" href="https://www.etsy.com/shop/SidJamStudio?utm_source=website&utm_campaign=sale15" rel="noopener" target="_blank"
+     style="display:none;text-align:center;padding:.6rem 1rem;background:#3B2210;color:#F9EDD2;font:700 .95rem Nunito,sans-serif;text-decoration:none">
+    15% off every tee in our Etsy shop, Dec 11–31. No code needed. Shop now →
+  </a>
+  <script is:inline>
+    (function () {
+      var now = new Date(), start = new Date(2026, 11, 11), end = new Date(2027, 0, 1);
+      if (now >= start && now < end) document.getElementById("sale-banner").style.display = "block";
+    })();
+  </script>
   <header class="topbar">
     <a class="brand" href="/" aria-label="SidJam Studio home">
       <span class="brand-mark" aria-hidden="true">SJ</span>
