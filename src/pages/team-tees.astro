@@ -64,8 +64,11 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi SidJa
       <div class="info-card">
         <h3>Ask for a quote</h3>
         <p>Tell us how many tees, the design, colors and sizes, and when you need them.</p>
-        <p><a class="btn primary" href={mailto}>Email us</a></p>
-        <p><a class="btn" href={wa} rel="noopener" target="_blank">WhatsApp {WHATSAPP_DISPLAY} (@{WHATSAPP_USERNAME})</a></p>
+        <div class="actions quote-actions">
+          <a class="btn primary" href={mailto}>Email us</a>
+          <a class="btn whatsapp" href={wa} rel="noopener" target="_blank">WhatsApp us</a>
+        </div>
+        <p>WhatsApp {WHATSAPP_DISPLAY} (@{WHATSAPP_USERNAME})</p>
       </div>
     </div>
   </section>
