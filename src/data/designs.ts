@@ -6,7 +6,8 @@ export const WHATSAPP_DISPLAY = '+1 408 800 5387';
 export const WHATSAPP_USERNAME = 'SidJamStudio';
 // Every tee is the same flat price, no multi-tee discounts.
 export const PRICE = 20;
-export const SIZES = ['S', 'M', 'L'] as const;
+// Same sizes as the Etsy shop.
+export const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'] as const;
 // Stripe Payment Links (Dashboard → Payment Links). Leave empty until the Stripe account is set up:
 // the basket then shows only "Send order" and we reply with how to pay.
 // Only the 1-tee ($20) link is used; for 2+ tees we send a card link for the exact total.

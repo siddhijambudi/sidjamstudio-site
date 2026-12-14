@@ -1,8 +1,8 @@
 // Work & job humor tees, the same designs as our Etsy shop (etsyId = Etsy listing number).
 // Mockups: public/images/humor/<slug>-<color>.jpg for every color in HUMOR_COLORS.
 export const HUMOR_COLORS = ['black', 'white', 'charcoal', 'green'] as const;
-// Etsy lists these tees in M and L only.
-export const HUMOR_SIZES = ['M', 'L'] as const;
+// Same sizes as the Etsy shop (S to 3XL).
+export { SIZES as HUMOR_SIZES } from './designs';
 
 export const HUMOR_GROUPS = [
   { key: 'animals', label: 'Animal coworkers' },
