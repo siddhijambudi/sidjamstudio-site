@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import Base from '../../layouts/Base.astro';
-import { designs, mailtoFor, whatsappFor, CONTACT_EMAIL, ETSY_URL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, WHATSAPP_USERNAME, PRICE, SIZES, STRIPE_LINKS } from '../../data/designs';
+import { designs, mailtoFor, whatsappFor, CONTACT_EMAIL, ETSY_URL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, WHATSAPP_USERNAME, PRICE, SIZE_EXTRA, SIZES, STRIPE_LINKS } from '../../data/designs';
 import { LOCAL_ZIPS, LOCAL_AREA } from '../../data/local-zips';
 import { humorTees, HUMOR_COLORS, HUMOR_SIZES, HUMOR_GROUPS } from '../../data/humor-tees';
 
@@ -43,6 +43,10 @@ const humorItems: Item[] = humorTees.map((t) => ({
     </div>
     <div class="price-pill" aria-label="Pricing">
       <span><strong>Every tee</strong> ${PRICE}</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span><strong>2XL</strong> ${PRICE + SIZE_EXTRA['2XL']}</span>
+      <span class="dot" aria-hidden="true">·</span>
+      <span><strong>3XL</strong> ${PRICE + SIZE_EXTRA['3XL']}</span>
       <span class="price-note">front print on a classic crew-neck tee · any design, any color</span>
     </div>
     <div class="extras">
@@ -93,7 +97,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
                   <button type="button" class={`swatch ${col}`} data-color={col} data-label={COLOR_LABELS[col]} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={`Show on ${COLOR_LABELS[col]} tee`}></button>
                 ))}
               </div>
-              <span class="design-price">${PRICE}</span>
+              <span class="design-price">${PRICE}<small> · 2XL ${PRICE + SIZE_EXTRA['2XL']} · 3XL ${PRICE + SIZE_EXTRA['3XL']}</small></span>
               <div class="size-row">
                 <label for={`size-${d.slug}`}>Size</label>
                 <select id={`size-${d.slug}`} class="size-select">
@@ -155,7 +159,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
       <span class="kicker">How ordering works</span>
       <h2>Fill your basket, send us the order.</h2>
       <p>
-        Every tee is <strong>${PRICE}</strong>, with free pickup or
+        Every tee is <strong>${PRICE}</strong> (2XL ${PRICE + SIZE_EXTRA['2XL']}, 3XL ${PRICE + SIZE_EXTRA['3XL']}), with free pickup or
         local delivery in {LOCAL_AREA}, CA. Somewhere else? Send the order anyway and we'll quote shipping.
         Front + back prints, custom designs and concept + design cost a little more; we'll quote you.
       </p>
@@ -174,15 +178,15 @@ const humorItems: Item[] = humorTees.map((t) => ({
         <h3>How we price tees</h3>
         <div class="table-wrap">
           <table class="price-table">
-            <thead><tr><th scope="col">Tees</th><th scope="col">Price</th></tr></thead>
+            <thead><tr><th scope="col">Size</th><th scope="col">Price per tee</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td><strong>${PRICE}</strong></td></tr>
-              <tr><td>2</td><td><strong>${2 * PRICE}</strong></td></tr>
-              <tr><td>5</td><td><strong>${5 * PRICE}</strong></td></tr>
+              <tr><td>S to XL</td><td><strong>${PRICE}</strong></td></tr>
+              <tr><td>2XL</td><td><strong>${PRICE + SIZE_EXTRA['2XL']}</strong></td></tr>
+              <tr><td>3XL</td><td><strong>${PRICE + SIZE_EXTRA['3XL']}</strong></td></tr>
             </tbody>
           </table>
         </div>
-        <p>Every tee is ${PRICE}, whatever the design, color or size, from either collection.
+        <p>Every tee is ${PRICE} in sizes S to XL, whatever the design or color, from either collection. 2XL and 3XL cost a little more because the bigger blank tees cost us more.
           Prices are for a front print on a classic crew-neck tee. Front + back prints and custom designs are quoted separately.</p>
       </div>
       <div class="info-card">
@@ -194,7 +198,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
         <h3>Paying</h3>
         <p>Send us your order from the basket by WhatsApp or email. Every order gets a code like <strong class="nowrap">SJ-1234</strong> so we can match it up.</p>
         <p>{STRIPE_LINKS.one
-          ? `For 1 tee in our local area, you can pay by card straight from the basket. For more tees or shipping, we'll send you a card payment link for the exact total.`
+          ? `For 1 tee (S to XL) in our local area, you can pay by card straight from the basket. For more tees or shipping, we'll send you a card payment link for the exact total.`
           : `We'll reply with your total and how to pay.`}</p>
       </div>
     </div>
@@ -245,7 +249,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
     </div>
   </dialog>
 
-  <script is:inline define:vars={{ PRICE, STRIPE_LINKS, LOCAL_ZIPS, WHATSAPP_NUMBER, CONTACT_EMAIL }}>
+  <script is:inline define:vars={{ PRICE, SIZE_EXTRA, STRIPE_LINKS, LOCAL_ZIPS, WHATSAPP_NUMBER, CONTACT_EMAIL }}>
     var KEY = 'sidjam-basket-v1';
     var state = { items: [], code: '', handoff: 'pickup', zip: '', name: '', address: '' };
     function teeCount() { return state.items.length; }
@@ -264,19 +268,21 @@ const humorItems: Item[] = humorTees.map((t) => ({
       if (!/^\d{5}$/.test(state.zip)) return 'missing';
       return localSet[state.zip] ? 'local' : 'far';
     }
-    function priceFor(n) { return n * PRICE; }
+    function itemPrice(it) { return PRICE + (SIZE_EXTRA[it.size] || 0); }
+    function priceFor() { return state.items.reduce(function (s, it) { return s + itemPrice(it); }, 0); }
+    var allBase = function () { return state.items.every(function (it) { return itemPrice(it) === PRICE; }); };
 
     function orderText() {
       var n = teeCount(), zs = zipStatus(), price = priceFor(n);
       var lines = ['Hi SidJam Studio! New order ' + state.code + (state.name ? ' from ' + state.name : '') + ':', ''];
-      state.items.forEach(function (it, i) { lines.push((i + 1) + '. ' + it.title + ' – ' + it.color + ' tee, size ' + it.size); });
+      state.items.forEach(function (it, i) { lines.push((i + 1) + '. ' + it.title + ' – ' + it.color + ' tee, size ' + it.size + ' ($' + itemPrice(it) + ')'); });
       lines.push('');
       if (state.handoff === 'pickup') lines.push('Pickup in Fremont');
       else {
         lines.push('Delivery to: ' + (state.address || '').trim().replace(/\s*\n\s*/g, ', ') + ' ' + (state.zip || ''));
         if (zs === 'far') lines.push('(Outside local area – please quote shipping)');
       }
-      var priceLine = n > 1 ? n + ' tees × $' + PRICE + ' = $' + price : '$' + price;
+      var priceLine = n > 1 ? n + ' tees = $' + price : '$' + price;
       if (zs === 'local') lines.push('Total: ' + priceLine);
       else lines.push('Tees: ' + priceLine + ' + shipping. Please send the total with shipping.');
       return lines.join('\n');
@@ -297,7 +303,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
         var img = document.createElement('img'); img.src = it.img; img.alt = ''; img.width = 56; img.height = 56;
         var txt = document.createElement('div');
         var t = document.createElement('strong'); t.textContent = it.title;
-        var sub = document.createElement('span'); sub.textContent = it.color + ' tee · size ' + it.size;
+        var sub = document.createElement('span'); sub.textContent = it.color + ' tee · size ' + it.size + ' · $' + itemPrice(it);
         txt.append(t, sub);
         var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'basket-remove'; rm.textContent = 'Remove';
         rm.setAttribute('aria-label', 'Remove ' + it.title);
@@ -313,7 +319,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
       else zm.textContent = 'Great, you are in our free local delivery area.';
 
       var total = $('basket-total');
-      var label = '$' + price + (n > 1 ? ' (' + n + ' × $' + PRICE + ')' : '');
+      var label = '$' + price + (n > 1 ? ' for ' + n + ' tees' : '');
       total.textContent = zs === 'far' ? label + ' + shipping' : label;
 
       var text = orderText(), ready = zs !== 'missing' && !needAddress;
@@ -322,7 +328,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
       wa.href = ready ? 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text) : '#';
       em.href = ready ? 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Order ' + state.code) + '&body=' + encodeURIComponent(text) : '#';
 
-      var link = n === 1 ? STRIPE_LINKS.one : '';
+      var link = n === 1 && allBase() ? STRIPE_LINKS.one : '';
       var payable = !!link && zs === 'local' && !needAddress;
       // The card button only appears after this exact order was sent by WhatsApp or email,
       // so we always get the designs, sizes and address. Any later change hides it again.
@@ -336,7 +342,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
         ? 'Thanks for sending your order ' + state.code + '. You can pay by card now.'
         : payable
         ? 'Send your order on WhatsApp or by email first. Then a "Pay now by card" button appears here.'
-        : n > 1 && zs === 'local' && STRIPE_LINKS.one
+        : (n > 1 || !allBase()) && zs === 'local' && STRIPE_LINKS.one
           ? 'Send us the order and we\'ll reply with a card payment link for $' + price + '.'
           : 'Send us the order and we\'ll reply with how to pay.';
     }

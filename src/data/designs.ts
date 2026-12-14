@@ -6,6 +6,8 @@ export const WHATSAPP_DISPLAY = '+1 408 800 5387';
 export const WHATSAPP_USERNAME = 'SidJamStudio';
 // Every tee is the same flat price, no multi-tee discounts.
 export const PRICE = 20;
+// Bigger blank tees cost more, same as Etsy: 2XL +$2, 3XL +$4.
+export const SIZE_EXTRA: Record<string, number> = { '2XL': 2, '3XL': 4 };
 // Same sizes as the Etsy shop.
 export const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL'] as const;
 // Stripe Payment Links (Dashboard → Payment Links). Leave empty until the Stripe account is set up:

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { designs, PRICE } from '../data/designs';
+import { designs, PRICE, SIZE_EXTRA } from '../data/designs';
 import { humorTees } from '../data/humor-tees';
 import { LOCAL_AREA } from '../data/local-zips';
 
@@ -67,7 +67,7 @@ const collections = [
       </p>
     </div>
     <ul class="roadmap">
-      <li><strong>Every tee</strong><span>${PRICE}</span></li>
+      <li><strong>Every tee</strong><span>${PRICE} · 2XL ${PRICE + SIZE_EXTRA['2XL']} · 3XL ${PRICE + SIZE_EXTRA['3XL']}</span></li>
       <li><strong>Pickup in Fremont</strong><span>free</span></li>
       <li><strong>Local delivery</strong><span>free</span></li>
     </ul>
