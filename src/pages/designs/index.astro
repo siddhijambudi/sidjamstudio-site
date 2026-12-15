@@ -19,8 +19,8 @@ const COLOR_LABELS: Record<string, string> = { black: 'black', white: 'white', c
 interface Item { slug: string; title: string; tag: string; accent: string; group?: string; colors: readonly string[]; sizes: readonly string[]; imgs: Record<string, string> }
 const folkItems: Item[] = designs.map((d) => ({
   slug: d.slug, title: d.title, tag: `${d.art} · ${d.region}`, accent: d.accent,
-  colors: ['black', 'white'], sizes: SIZES,
-  imgs: { black: imgUrl('designs', d.slug, 'black'), white: imgUrl('designs', d.slug, 'white') },
+  colors: HUMOR_COLORS, sizes: SIZES,
+  imgs: Object.fromEntries(HUMOR_COLORS.map((c) => [c, imgUrl('designs', d.slug, c)])),
 }));
 const groupAccent: Record<string, string> = { animals: 'sun', quotes: 'sky', ai: 'grape' };
 const humorItems: Item[] = humorTees.map((t) => ({
@@ -38,7 +38,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
       Every tee is pressed by hand in Fremont, CA. Every tee is ${PRICE}, from either collection.
     </p>
     <div class="collection-links">
-      <a class="collection-link accent-berry" href="#folk-art"><strong>Indian Folk Art</strong><span>{designs.length} designs · black or white tees</span></a>
+      <a class="collection-link accent-berry" href="#folk-art"><strong>Indian Folk Art</strong><span>{designs.length} designs · 4 tee colors</span></a>
       <a class="collection-link accent-sun" href="#job-humor"><strong>Work &amp; Job Humor</strong><span>{humorTees.length} designs · 4 tee colors</span></a>
     </div>
     <div class="price-pill" aria-label="Pricing">
@@ -67,7 +67,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
 
   {[
     { id: 'folk-art', kicker: 'Collection 1', title: 'Indian Folk Art', items: folkItems,
-      intro: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude and printed on black or white tees, sizes S to 3XL.' },
+      intro: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude and printed on black, white, charcoal or military green tees, sizes S to 3XL.' },
     { id: 'job-humor', kicker: 'Collection 2', title: 'Work & Job Humor', items: humorItems,
       intro: 'Witty, sarcastic lines and animal coworkers about meetings, emails and deadlines, for anyone who works for a living. On black, white, charcoal or military green tees, sizes S to 3XL.' },
   ].map((c) => (
