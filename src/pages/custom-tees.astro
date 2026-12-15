@@ -4,6 +4,8 @@ import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, WHATSAPP_USERNAME } f
 
 const ask = 'Hi SidJam Studio,\n\nI would like custom tees.\n\nThe occasion:\nOur words or idea:\nHow many tees:\nColors and sizes:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
 const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Custom tees')}&body=${encodeURIComponent(ask)}`;
+const artAsk = 'Hi SidJam Studio,\n\nMy design is attached. I made it or have permission to print it.\n\nHow many tees:\nColors and sizes:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const artMailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('My design for custom tees')}&body=${encodeURIComponent(artAsk)}`;
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
 ---
 <Base title="Custom tees for families, birthdays and festivals" description="Custom tees for family reunions, birthdays, Holi and other festivals. Send your words or idea, see a proof first, and we press every tee by hand in Fremont, CA.">
@@ -30,6 +32,22 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
       <li><strong>1. Send the idea</strong><span>your words, a family joke or a theme</span></li>
       <li><strong>2. See a proof</strong><span>nothing is printed until you say yes</span></li>
       <li><strong>3. We press and deliver</strong><span>free pickup in Fremont, free local delivery, or shipped in the US</span></li>
+    </ul>
+  </section>
+
+  <section class="studio-band how-band" id="your-design">
+    <div>
+      <span class="kicker">Already have a design?</span>
+      <h2>Email it to us. We'll print it.</h2>
+      <p>Attach your file and send it to <a href={artMailto}>{CONTACT_EMAIL}</a>. We check it and reply with a proof and a price.</p>
+      <div class="actions">
+        <a class="btn primary" href={artMailto}>Email your design</a>
+      </div>
+    </div>
+    <ul class="roadmap">
+      <li><strong>Best file</strong><span>PNG with a clear background</span></li>
+      <li><strong>Best size</strong><span>about 3000 pixels wide, or the biggest you have</span></li>
+      <li><strong>Your art</strong><span>something you made or have permission to print</span></li>
     </ul>
   </section>
 
