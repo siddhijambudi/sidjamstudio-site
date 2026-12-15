@@ -20,3 +20,5 @@ User-agent: cohere-ai
 User-agent: Diffbot
 User-agent: Omgilibot
 Disallow: /
+
+Sitemap: https://www.sidjamstudio.com/sitemap.xml

@@ -6,6 +6,7 @@ interface Props {
 const { title, description = 'SidJam Studio: original tees heat-pressed by hand in Fremont, CA. Indian folk art streetwear and funny work and job humor tees.' } = Astro.props;
 const fullTitle = title ? `${title} · SidJam Studio` : 'SidJam Studio';
 const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/designs/', label: 'Shop tees' },
@@ -23,6 +24,13 @@ const nav = [
   <meta name="robots" content="noai, noimageai" />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content="https://www.sidjamstudio.com/images/share-card.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,6 +38,11 @@ const nav = [
   <link rel="stylesheet" href="/styles.css?v=20261209a" />
 </head>
 <body>
+  <!-- Local Christmas banner: shows until end of Dec 20, 2026, then the Etsy sale banner returns -->
+  <a id="xmas-banner" href="/designs/"
+     style="display:none;text-align:center;padding:.6rem 1rem;background:#3B2210;color:#F9EDD2;font:700 .95rem Nunito,sans-serif;text-decoration:none">
+    🎄 Near Fremont? Order by Sunday, Dec 20 for free local delivery or pickup before Christmas. Shop tees →
+  </a>
   <!-- Etsy sale banner: shows Dec 11-31, 2026 only (owner 2026-12-09) -->
   <a id="sale-banner" href="https://www.etsy.com/shop/SidJamStudio?utm_source=website&utm_campaign=sale15" rel="noopener" target="_blank"
      style="display:none;text-align:center;padding:.6rem 1rem;background:#3B2210;color:#F9EDD2;font:700 .95rem Nunito,sans-serif;text-decoration:none">
@@ -38,6 +51,7 @@ const nav = [
   <script is:inline>
     (function () {
       var now = new Date(), start = new Date(2026, 11, 11), end = new Date(2027, 0, 1);
+      if (now < new Date(2026, 11, 21)) { document.getElementById("xmas-banner").style.display = "block"; return; }
       if (now >= start && now < end) document.getElementById("sale-banner").style.display = "block";
     })();
   </script>
