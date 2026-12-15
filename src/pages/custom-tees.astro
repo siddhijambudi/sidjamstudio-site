@@ -9,7 +9,8 @@ const artMailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('My desi
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
 ---
 <Base title="Custom tees for families, birthdays and festivals" description="Custom tees for family reunions, birthdays, Holi and other festivals. Send your words or idea, see a proof first, and we press every tee by hand in Fremont, CA.">
-  <section class="page-head">
+  <section class="page-head with-mascot">
+    <div>
     <span class="kicker">For families and friends</span>
     <h1>Your people. <em>Your inside joke.</em></h1>
     <p class="lead">
@@ -20,6 +21,8 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
       <a class="btn primary" href={mailto}>Ask for a quote</a>
       <a class="btn whatsapp" href={wa} rel="noopener" target="_blank">WhatsApp us</a>
     </div>
+    </div>
+    <img class="mascot" src="/images/mascots/let-me-think-about-it.webp" alt="" width="560" height="560" />
   </section>
 
   <section class="studio-band how-band">

@@ -35,18 +35,16 @@ const nav = [
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261209a" />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=20261215a" />
 </head>
 <body>
   <!-- Local Christmas banner: shows until end of Dec 20, 2026, then the Etsy sale banner returns -->
-  <a id="xmas-banner" href="/designs/"
-     style="display:none;text-align:center;padding:.6rem 1rem;background:#3B2210;color:#F9EDD2;font:700 .95rem Nunito,sans-serif;text-decoration:none">
+  <a id="xmas-banner" href="/designs/" class="promo">
     🎄 Near Fremont? Order by Sunday, Dec 20 for free local delivery or pickup before Christmas. Shop tees →
   </a>
   <!-- Etsy sale banner: shows Dec 11-31, 2026 only (owner 2026-12-09) -->
-  <a id="sale-banner" href="https://www.etsy.com/shop/SidJamStudio?utm_source=website&utm_campaign=sale15" rel="noopener" target="_blank"
-     style="display:none;text-align:center;padding:.6rem 1rem;background:#3B2210;color:#F9EDD2;font:700 .95rem Nunito,sans-serif;text-decoration:none">
+  <a id="sale-banner" href="https://www.etsy.com/shop/SidJamStudio?utm_source=website&utm_campaign=sale15" rel="noopener" target="_blank" class="promo">
     15% off every tee in our Etsy shop, Dec 11–31. No code needed. Shop now →
   </a>
   <script is:inline>
@@ -76,6 +74,7 @@ const nav = [
   </main>
 
   <footer class="footer">
+    <img class="mascot" src="/images/mascots/im-listening.webp" alt="" width="560" height="560" loading="lazy" />
     <div>
       <strong>SidJam Studio</strong>
       <p>Indian folk art and job humor tees, pressed by hand in Fremont, CA.</p>

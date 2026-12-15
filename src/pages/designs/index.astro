@@ -30,7 +30,8 @@ const humorItems: Item[] = humorTees.map((t) => ({
 }));
 ---
 <Base title="Tees" description="Original tees from SidJam Studio: Indian folk art redrawn as streetwear, and funny work and job humor tees. Heat-pressed by hand in Fremont, CA.">
-  <section class="page-head">
+  <section class="page-head with-mascot">
+    <div>
     <span class="kicker">Two collections, one basket</span>
     <h1>Tees with something <em>to say.</em></h1>
     <p class="lead">
@@ -63,6 +64,8 @@ const humorItems: Item[] = humorTees.map((t) => ({
       <a class="btn ghost" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
     </div>
     <p class="contact-line">WhatsApp: <a href={whatsappFor()} rel="noopener" target="_blank">{WHATSAPP_DISPLAY}</a> · username <strong>@{WHATSAPP_USERNAME}</strong></p>
+    </div>
+    <img class="mascot" id="shop-mascot" src="/images/mascots/im-listening.webp" alt="" width="461" height="560" />
   </section>
 
   {[
