@@ -34,37 +34,13 @@ const humorItems: Item[] = humorTees.map((t) => ({
     <div>
     <span class="kicker">Two collections, one basket</span>
     <h1>Tees with something <em>to say.</em></h1>
-    <p class="lead">
-      Indian folk art redrawn with a streetwear attitude, and funny tees for the workday.
-      Every tee is pressed by hand in Fremont, CA. Every tee is ${PRICE}, from either collection.
-    </p>
+    <p class="lead">Every tee is ${PRICE} and pressed by hand in Fremont, CA.</p>
     <div class="collection-links">
       <a class="collection-link accent-berry" href="#folk-art"><strong>Indian Folk Art</strong><span>{designs.length} designs · 4 tee colors</span></a>
       <a class="collection-link accent-sun" href="#job-humor"><strong>Work &amp; Job Humor</strong><span>{humorTees.length} designs · 4 tee colors</span></a>
     </div>
-    <div class="price-pill" aria-label="Pricing">
-      <span><strong>Every tee</strong> ${PRICE}</span>
-      <span class="dot" aria-hidden="true">·</span>
-      <span><strong>2XL</strong> ${PRICE + SIZE_EXTRA['2XL']}</span>
-      <span class="dot" aria-hidden="true">·</span>
-      <span><strong>3XL</strong> ${PRICE + SIZE_EXTRA['3XL']}</span>
-      <span class="price-note">front print on a classic crew-neck tee · any design, any color</span>
-    </div>
-    <div class="extras">
-      <h2 class="extras-title">Costs a little more <span>message us for a quote</span></h2>
-      <ul>
-        <li><strong>Front + back print</strong><span>a design on both sides of the tee</span></li>
-        <li><strong>Custom design</strong><span>you bring the idea or photo, we draw it in folk-art style</span></li>
-        <li><strong>Concept + design</strong><span>tell us the occasion or person, we come up with the idea and design it</span></li>
-      </ul>
-    </div>
-    <div class="actions">
-      <a class="btn primary" href={mailtoFor()}>Ask for a custom design</a>
-      <a class="btn whatsapp" href={whatsappFor()} rel="noopener" target="_blank">Chat on WhatsApp</a>
-      <a class="btn ghost" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-    </div>
-    <p class="contact-line">WhatsApp: <a href={whatsappFor()} rel="noopener" target="_blank">{WHATSAPP_DISPLAY}</a> · username <strong>@{WHATSAPP_USERNAME}</strong></p>
-    </div>
+    <p class="contact-line">2XL is $2 more, 3XL is $4 more. <a href="/custom-tees/">Want something custom?</a></p>
+  </div>
     <img class="mascot" id="shop-mascot" src="/images/mascots/im-listening.webp" alt="" width="461" height="560" />
   </section>
 
@@ -108,8 +84,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
                 </select>
                 <button type="button" class="btn primary small add-basket">Add to basket</button>
               </div>
-              <a class="btn primary small" href={mailtoFor(d.title)}>Email us about this design</a>
-              <a class="btn whatsapp small" href={whatsappFor(d.title)} rel="noopener" target="_blank">WhatsApp us</a>
+              <a class="ask-link" href={whatsappFor(d.title)} rel="noopener" target="_blank">Ask about this tee</a>
             </div>
           </article>
         ))}

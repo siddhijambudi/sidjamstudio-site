@@ -1,76 +1,35 @@
 ---
 import Base from '../layouts/Base.astro';
-import { designs, PRICE, SIZE_EXTRA } from '../data/designs';
+import { designs, PRICE } from '../data/designs';
 import { humorTees } from '../data/humor-tees';
-import { LOCAL_AREA } from '../data/local-zips';
-
-const folkPicks = ['madhubani-streetwear', 'warli-peacock-mandala', 'kalamkari-tree-of-life'];
-const humorPicks = ['sounds-urgent-anyway', 'this-could-have-been-an-email', 'voted-most-reliable-by-me'];
-const collections = [
-  {
-    id: 'folk-art', accent: 'berry', title: 'Indian Folk Art', count: designs.length,
-    blurb: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude. On black, white, charcoal or military green tees.',
-    imgs: folkPicks.map((s) => ({ src: `/images/designs/${s}-black.jpg`, alt: `${designs.find((d) => d.slug === s)?.title} tee` })),
-  },
-  {
-    id: 'job-humor', accent: 'sun', title: 'Work & Job Humor', count: humorTees.length,
-    blurb: 'Sarcastic lines and animal coworkers about meetings, emails and deadlines. On black, white, charcoal or military green tees.',
-    imgs: humorPicks.map((s, i) => ({ src: `/images/humor/${s}-${['white', 'green', 'charcoal'][i]}.jpg`, alt: `${humorTees.find((t) => t.slug === s)?.title} tee` })),
-  },
-];
 ---
 <Base>
-  <section class="hero">
-    <div class="hero-copy">
-      <span class="kicker">Tees pressed by hand in Fremont, CA</span>
-      <h1>Folk art and office jokes,<br /><em>worn loud.</em></h1>
-      <p class="lead">
-        SidJam Studio draws original tees in two collections: Indian folk art redrawn as streetwear, and
-        funny tees for the workday. Every tee is ${PRICE}, from either collection.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="/designs/#folk-art">Shop Indian Folk Art</a>
-        <a class="btn ghost" href="/designs/#job-humor">Shop Work &amp; Job Humor</a>
-      </div>
-    </div>
-    <div class="hero-tees" aria-hidden="true">
-      <img src="/images/designs/pattachitra-streetwear-black.jpg" alt="" width="1000" height="1000" />
-      <img src="/images/humor/im-fine-totally-fine-white.jpg" alt="" width="1000" height="1000" />
-      <img src="/images/humor/lets-circle-back-never-green.jpg" alt="" width="1000" height="1000" />
-      <img src="/images/designs/gond-face-white.jpg" alt="" width="1000" height="1000" />
-      <img class="mascot" src="/images/mascots/i-look-busy.webp" alt="" width="560" height="560" />
-    </div>
-  </section>
-
-  <section class="home-collections">
-    {collections.map((c) => (
-      <a class={`collection-card accent-${c.accent}`} href={`/designs/#${c.id}`}>
-        <div class="collection-strip">
-          {c.imgs.map((im) => <img src={im.src} alt={im.alt} loading="lazy" width="1000" height="1000" />)}
-        </div>
-        <div class="collection-card-body">
-          <span class="tag">{c.count} designs</span>
-          <h2>{c.title}</h2>
-          <p>{c.blurb}</p>
-          <span class="collection-cta">See the collection →</span>
-        </div>
-      </a>
-    ))}
-  </section>
-
-  <section class="studio-band">
+  <section class="calm-hero">
     <div>
-      <span class="kicker">How it works</span>
-      <h2>Fill a basket, we press your tees.</h2>
-      <p>
-        Pick your designs, colors and sizes, then send the order by WhatsApp or email. Every tee is printed as a
-        DTF transfer and heat-pressed by hand once your order comes in. Pickup in Fremont is free, and so is delivery to {LOCAL_AREA}.
-      </p>
+      <h1>Folk art and office jokes, <em>worn loud.</em></h1>
+      <p class="lead">Original tees, pressed by hand in Fremont, CA. Every tee is ${PRICE}.</p>
+      <div class="actions"><a class="btn primary" href="/designs/">Shop tees</a></div>
     </div>
-    <ul class="roadmap">
-      <li><strong>Every tee</strong><span>${PRICE} · 2XL ${PRICE + SIZE_EXTRA['2XL']} · 3XL ${PRICE + SIZE_EXTRA['3XL']}</span></li>
-      <li><strong>Pickup in Fremont</strong><span>free</span></li>
-      <li><strong>Local delivery</strong><span>free</span></li>
-    </ul>
+    <div class="calm-photo">
+      <img class="tee" src="/images/humor/lets-circle-back-never-green.jpg" alt="Let's circle back. Never. on a military green tee" width="1000" height="1000" />
+      <img class="mascot" src="/images/mascots/i-look-busy.webp" alt="" width="423" height="560" />
+    </div>
+  </section>
+
+  <section class="calm-pair">
+    <a href="/designs/#folk-art">
+      <img src="/images/designs/madhubani-streetwear-black.jpg" alt="Madhubani folk art on a black tee" loading="lazy" width="1000" height="1000" />
+      <h2>Indian Folk Art</h2><span>{designs.length} designs</span>
+    </a>
+    <a href="/designs/#job-humor">
+      <img src="/images/humor/im-fine-totally-fine-white.jpg" alt="I'm fine. Totally fine. on a white tee" loading="lazy" width="1000" height="1000" />
+      <h2>Work &amp; Job Humor</h2><span>{humorTees.length} designs</span>
+    </a>
+  </section>
+
+  <section class="calm-note">
+    <h2>Got your own idea?</h2>
+    <p>We make custom tees for reunions, birthdays and festivals. You see a proof before we print.</p>
+    <a class="btn ghost" href="/custom-tees/">Custom tees</a>
   </section>
 </Base>
