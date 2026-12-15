@@ -17,15 +17,16 @@ const imgUrl = (dir: string, slug: string, color: string) => assetUrl(`images/${
 const COLOR_LABELS: Record<string, string> = { black: 'black', white: 'white', charcoal: 'charcoal', green: 'military green' };
 
 interface Item { slug: string; title: string; tag: string; accent: string; group?: string; colors: readonly string[]; sizes: readonly string[]; imgs: Record<string, string> }
+const leadFirst = (lead: string) => [lead, ...HUMOR_COLORS.filter((c) => c !== lead)];
 const folkItems: Item[] = designs.map((d) => ({
   slug: d.slug, title: d.title, tag: `${d.art} · ${d.region}`, accent: d.accent,
-  colors: HUMOR_COLORS, sizes: SIZES,
+  colors: leadFirst(d.lead), sizes: SIZES,
   imgs: Object.fromEntries(HUMOR_COLORS.map((c) => [c, imgUrl('designs', d.slug, c)])),
 }));
-const groupAccent: Record<string, string> = { animals: 'sun', quotes: 'sky', ai: 'grape' };
+const groupAccent: Record<string, string> = { animals: 'sun', quotes: 'sky' };
 const humorItems: Item[] = humorTees.map((t) => ({
   slug: t.slug, title: t.title, tag: t.tag, accent: groupAccent[t.group], group: t.group,
-  colors: HUMOR_COLORS, sizes: HUMOR_SIZES,
+  colors: leadFirst(t.lead), sizes: HUMOR_SIZES,
   imgs: Object.fromEntries(HUMOR_COLORS.map((c) => [c, imgUrl('humor', t.slug, c)])),
 }));
 ---
@@ -369,7 +370,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
         });
       });
     });
-    // Job humor filter chips: All / Animal coworkers / Sarcastic quotes / AI humor.
+    // Job humor filter chips: All / Animal coworkers / Sarcastic quotes.
     var chips = document.querySelectorAll('.filter-chips .chip');
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {

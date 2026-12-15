@@ -23,25 +23,26 @@ export interface Design {
   art: string;
   region: string;
   accent: 'sun' | 'sky' | 'leaf' | 'berry' | 'grape';
+  lead: 'black' | 'white' | 'charcoal' | 'green'; // color shown first
 }
 
 export const designs: Design[] = [
-  { slug: 'kachhi-dance-duet', title: 'Kachhi Dance Duet', art: 'Kutch Bharat', region: 'Gujarat', accent: 'berry' },
-  { slug: 'warli-peacock-mandala', title: 'Warli Peacock Mandala', art: 'Warli', region: 'Maharashtra', accent: 'berry' },
-  { slug: 'warli-streetwear', title: 'Warli Streetwear', art: 'Warli', region: 'Maharashtra', accent: 'leaf' },
-  { slug: 'madhubani-streetwear', title: 'Madhubani Streetwear', art: 'Madhubani', region: 'Bihar', accent: 'berry' },
-  { slug: 'pattachitra-streetwear', title: 'Pattachitra Streetwear', art: 'Pattachitra', region: 'Odisha & West Bengal', accent: 'sun' },
-  { slug: 'kutch-embroidery-streetwear', title: 'Kutch Bharat Streetwear', art: 'Kutch Bharat', region: 'Gujarat', accent: 'sky' },
-  { slug: 'gond-face', title: 'Gond Face', art: 'Gond', region: 'Madhya Pradesh', accent: 'grape' },
-  { slug: 'thanjavur-dancer', title: 'Thanjavur Dancer', art: 'Thanjavur painting', region: 'Tamil Nadu', accent: 'berry' },
-  { slug: 'onam-pookalam', title: 'Onam Pookalam', art: 'Pookalam floral carpet', region: 'Kerala', accent: 'sun' },
-  { slug: 'kalamkari-tree-of-life', title: 'Kalamkari Tree of Life', art: 'Kalamkari', region: 'Andhra Pradesh', accent: 'leaf' },
-  { slug: 'chandua-joy', title: 'Chandua Joy', art: 'Chandua appliqué', region: 'Odisha', accent: 'berry' },
-  { slug: 'aipan-mandala-dancer', title: 'Aipan Mandala Dancer', art: 'Aipan', region: 'Uttarakhand', accent: 'berry' },
-  { slug: 'peacock-feather', title: 'Peacock Feather', art: 'Kalamkari + Madhubani', region: 'Andhra Pradesh & Bihar', accent: 'sky' },
-  { slug: 'kachhi-bharat-verse', title: 'Kachhi Bharat Verse', art: 'Kutch-style Bharat border', region: 'Gujarat', accent: 'sun' },
-  { slug: 'pichhwai-streetwear', title: 'Pichhwai Streetwear', art: 'Pichhwai', region: 'Rajasthan', accent: 'sky' },
-  { slug: 'dance-on', title: 'Dance On', art: 'Warli-inspired street art', region: 'Maharashtra', accent: 'berry' },
+  { slug: 'kachhi-dance-duet', title: 'Kachhi Dance Duet', art: 'Kutch Bharat', region: 'Gujarat', accent: 'berry', lead: 'white' },
+  { slug: 'warli-peacock-mandala', title: 'Warli Peacock Mandala', art: 'Warli', region: 'Maharashtra', accent: 'berry', lead: 'white' },
+  { slug: 'warli-streetwear', title: 'Warli Streetwear', art: 'Warli', region: 'Maharashtra', accent: 'leaf', lead: 'black' },
+  { slug: 'madhubani-streetwear', title: 'Madhubani Streetwear', art: 'Madhubani', region: 'Bihar', accent: 'berry', lead: 'white' },
+  { slug: 'pattachitra-streetwear', title: 'Pattachitra Streetwear', art: 'Pattachitra', region: 'Odisha & West Bengal', accent: 'sun', lead: 'green' },
+  { slug: 'kutch-embroidery-streetwear', title: 'Kutch Bharat Streetwear', art: 'Kutch Bharat', region: 'Gujarat', accent: 'sky', lead: 'white' },
+  { slug: 'gond-face', title: 'Gond Face', art: 'Gond', region: 'Madhya Pradesh', accent: 'grape', lead: 'white' },
+  { slug: 'thanjavur-dancer', title: 'Thanjavur Dancer', art: 'Thanjavur painting', region: 'Tamil Nadu', accent: 'berry', lead: 'green' },
+  { slug: 'onam-pookalam', title: 'Onam Pookalam', art: 'Pookalam floral carpet', region: 'Kerala', accent: 'sun', lead: 'white' },
+  { slug: 'kalamkari-tree-of-life', title: 'Kalamkari Tree of Life', art: 'Kalamkari', region: 'Andhra Pradesh', accent: 'leaf', lead: 'white' },
+  { slug: 'chandua-joy', title: 'Chandua Joy', art: 'Chandua appliqué', region: 'Odisha', accent: 'berry', lead: 'charcoal' },
+  { slug: 'aipan-mandala-dancer', title: 'Aipan Mandala Dancer', art: 'Aipan', region: 'Uttarakhand', accent: 'berry', lead: 'black' },
+  { slug: 'peacock-feather', title: 'Peacock Feather', art: 'Kalamkari + Madhubani', region: 'Andhra Pradesh & Bihar', accent: 'sky', lead: 'white' },
+  { slug: 'kachhi-bharat-verse', title: 'Kachhi Bharat Verse', art: 'Kutch-style Bharat border', region: 'Gujarat', accent: 'sun', lead: 'green' },
+  { slug: 'pichhwai-streetwear', title: 'Pichhwai Streetwear', art: 'Pichhwai', region: 'Rajasthan', accent: 'sky', lead: 'white' },
+  { slug: 'dance-on', title: 'Dance On', art: 'Warli-inspired street art', region: 'Maharashtra', accent: 'berry', lead: 'charcoal' },
 ];
 
 export function mailtoFor(title?: string): string {
