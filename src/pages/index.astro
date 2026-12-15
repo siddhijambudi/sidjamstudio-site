@@ -2,18 +2,41 @@
 import Base from '../layouts/Base.astro';
 import { designs, PRICE } from '../data/designs';
 import { humorTees } from '../data/humor-tees';
+
+// Tees on the clothesline. t = how far along the line (0 to 1), so each one hangs at the right height.
+const line = [
+  { img: 'kachhi-dance-duet', alt: 'Kachhi Dance Duet folk art tee', to: 'folk-art', t: 0.12 },
+  { img: 'circle-back', alt: "Let's circle back. Never. tee", to: 'job-humor', t: 0.31, phone: 0.27 },
+  { img: 'peacock-feather', alt: 'Peacock Feather folk art tee', to: 'folk-art', t: 0.5, phone: 0.73 },
+  { img: 'im-fine', alt: "I'm fine. Totally fine. tee", to: 'job-humor', t: 0.69 },
+  { img: 'onam-pookalam', alt: 'Onam Pookalam folk art tee', to: 'folk-art', t: 0.88 },
+];
+const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
 ---
 <Base>
-  <section class="calm-hero">
-    <div>
-      <h1>Folk art and office jokes, <em>worn loud.</em></h1>
-      <p class="lead">Original tees, pressed by hand in Fremont, CA. Every tee is ${PRICE}.</p>
-      <div class="actions"><a class="btn primary" href="/designs/">Shop tees</a></div>
+  <section class="yard">
+    <span class="sun" aria-hidden="true"></span>
+    <span class="cloud c1" aria-hidden="true"></span>
+    <span class="cloud c2" aria-hidden="true"></span>
+    <div class="yard-copy">
+      <h1>Come hang out.</h1>
+      <p>Folk art and office jokes on tees, pressed by hand in Fremont, CA. Every tee is ${PRICE}.</p>
+      <a class="btn primary" href="/designs/">Shop tees</a>
     </div>
-    <div class="calm-photo">
-      <img class="tee" src="/images/humor/lets-circle-back-never-green.jpg" alt="Let's circle back. Never. on a military green tee" width="1000" height="1000" />
-      <img class="mascot" src="/images/mascots/i-look-busy.webp" alt="" width="423" height="560" />
+    <div class="line">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q50 92 100 8" vector-effect="non-scaling-stroke" /></svg>
+      {line.map((l, i) => (
+        <a class:list={['hang', { 'desk-only': !l.phone }]} href={`/designs/#${l.to}`}
+           style={`--x:${l.t * 100}%;--y:${sag(l.t)}px;--px:${(l.phone ?? l.t) * 100}%;--py:${sag(l.phone ?? l.t)}px;--d:${-i * 1.3}s`}>
+          <i></i><i></i>
+          <img src={`/images/line/${l.img}.webp`} alt={l.alt} width="640" height="640" />
+        </a>
+      ))}
     </div>
+    <svg class="hill" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 80 Q360 0 760 62 T1440 40 V170 H0Z" fill="#cfe6b4" /><path d="M0 130 Q420 70 820 118 T1440 96 V170 H0Z" fill="#fffcf6" />
+    </svg>
+    <img class="mascot sit" src="/images/mascots/i-look-busy.webp" alt="" width="423" height="560" />
   </section>
 
   <section class="calm-pair">
@@ -22,7 +45,7 @@ import { humorTees } from '../data/humor-tees';
       <h2>Indian Folk Art</h2><span>{designs.length} designs</span>
     </a>
     <a href="/designs/#job-humor">
-      <img src="/images/humor/im-fine-totally-fine-white.jpg" alt="I'm fine. Totally fine. on a white tee" loading="lazy" width="1000" height="1000" />
+      <img src="/images/humor/unsubscribe-white.jpg" alt="Unsubscribe on a white tee" loading="lazy" width="1000" height="1000" />
       <h2>Work &amp; Job Humor</h2><span>{humorTees.length} designs</span>
     </a>
   </section>
