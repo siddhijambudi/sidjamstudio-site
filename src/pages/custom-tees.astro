@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, WHATSAPP_USERNAME } from '../data/designs';
+
+const ask = 'Hi SidJam Studio,\n\nI would like custom tees.\n\nThe occasion:\nOur words or idea:\nHow many tees:\nColors and sizes:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Custom tees')}&body=${encodeURIComponent(ask)}`;
+const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
+---
+<Base title="Custom tees for families, birthdays and festivals" description="Custom tees for family reunions, birthdays, Holi and other festivals. Send your words or idea, see a proof first, and we press every tee by hand in Fremont, CA.">
+  <section class="page-head">
+    <span class="kicker">For families and friends</span>
+    <h1>Your people. <em>Your inside joke.</em></h1>
+    <p class="lead">
+      Custom tees for family reunions, birthdays and festivals. Send us your words or a rough idea.
+      We design it, show you a proof, and press every tee by hand in Fremont, CA.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href={mailto}>Ask for a quote</a>
+      <a class="btn whatsapp" href={wa} rel="noopener" target="_blank">WhatsApp us</a>
+    </div>
+  </section>
+
+  <section class="studio-band how-band">
+    <div>
+      <span class="kicker">How it works</span>
+      <h2>You bring the idea. We make it wearable.</h2>
+      <p>Tell us the date you need them by, and we'll tell you honestly if we can make it.</p>
+    </div>
+    <ul class="roadmap">
+      <li><strong>1. Send the idea</strong><span>your words, a family joke or a theme</span></li>
+      <li><strong>2. See a proof</strong><span>nothing is printed until you say yes</span></li>
+      <li><strong>3. We press and deliver</strong><span>free pickup in Fremont, free local delivery, or shipped in the US</span></li>
+    </ul>
+  </section>
+
+  <section class="pricing-info">
+    <h2 class="section-title">What are you celebrating?</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Family reunions</h3>
+        <p>One family name or joke on every tee, or a different nickname for each person.</p>
+      </div>
+      <div class="info-card">
+        <h3>Birthdays</h3>
+        <p>A tee for the birthday person, and a matching one for everyone who shows up.</p>
+      </div>
+      <div class="info-card">
+        <h3>Holi and festivals</h3>
+        <p>Matching tees for your family, friends or volunteers, with Indian folk-art designs if you like.</p>
+      </div>
+      <div class="info-card">
+        <h3>Prices</h3>
+        <p><strong>10 or more tees: $15 each.</strong> Fewer than 10: ask us for a quote. 2XL is $2 more and 3XL is $4 more.</p>
+        <p>Black, white, charcoal or military green, sizes S to 3XL. Need kids' sizes? Ask us.</p>
+        <p>WhatsApp {WHATSAPP_DISPLAY} (@{WHATSAPP_USERNAME})</p>
+      </div>
+    </div>
+  </section>
+</Base>
