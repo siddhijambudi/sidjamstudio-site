@@ -562,3 +562,4 @@ body:has(.yard) .footer { max-width: none; background: var(--paper); margin-top:
   .hill { height: 110px; } .sit { width: 84px; right: 8%; bottom: 34px; }
 }
 @media (prefers-reduced-motion: reduce) { .hang, .cloud { animation: none; } }
+.promo { position: relative; z-index: 3; }
