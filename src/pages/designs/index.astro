@@ -5,6 +5,7 @@ import Base from '../../layouts/Base.astro';
 import { designs, mailtoFor, whatsappFor, CONTACT_EMAIL, ETSY_URL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, WHATSAPP_USERNAME, PRICE, SIZE_EXTRA, SIZES, STRIPE_LINKS } from '../../data/designs';
 import { LOCAL_ZIPS, LOCAL_AREA } from '../../data/local-zips';
 import { humorTees, HUMOR_COLORS, HUMOR_SIZES, HUMOR_GROUPS } from '../../data/humor-tees';
+import { uttarayanTees } from '../../data/uttarayan-tees';
 
 // Add a content hash to each mockup URL so browsers fetch a fresh copy whenever an image changes.
 const assetUrl = (path: string) => {
@@ -18,11 +19,13 @@ const COLOR_LABELS: Record<string, string> = { black: 'black', white: 'white', c
 
 interface Item { slug: string; title: string; tag: string; accent: string; group?: string; colors: readonly string[]; sizes: readonly string[]; imgs: Record<string, string> }
 const leadFirst = (lead: string) => [lead, ...HUMOR_COLORS.filter((c) => c !== lead)];
-const folkItems: Item[] = designs.map((d) => ({
+const toFolkItem = (d: (typeof designs)[number]): Item => ({
   slug: d.slug, title: d.title, tag: `${d.art} · ${d.region}`, accent: d.accent,
   colors: leadFirst(d.lead), sizes: SIZES,
   imgs: Object.fromEntries(HUMOR_COLORS.map((c) => [c, imgUrl('designs', d.slug, c)])),
-}));
+});
+const folkItems = designs.map(toFolkItem);
+const uttarayanItems = uttarayanTees.map(toFolkItem);
 const groupAccent: Record<string, string> = { animals: 'sun', quotes: 'sky' };
 const humorItems: Item[] = humorTees.map((t) => ({
   slug: t.slug, title: t.title, tag: t.tag, accent: groupAccent[t.group], group: t.group,
@@ -33,11 +36,12 @@ const humorItems: Item[] = humorTees.map((t) => ({
 <Base title="Tees" description="Original tees from SidJam Studio: Indian folk art redrawn as streetwear, and funny work and job humor tees. Heat-pressed by hand in Fremont, CA.">
   <section class="page-head with-mascot">
     <div>
-    <span class="kicker">Two collections, one basket</span>
+    <span class="kicker">Three collections, one basket</span>
     <h1>Tees with something <em>to say.</em></h1>
     <p class="lead">Every tee is ${PRICE} and pressed by hand in Fremont, CA.</p>
     <div class="collection-links">
       <a class="collection-link accent-berry" href="#folk-art"><strong>Indian Folk Art</strong><span>{designs.length} designs · 4 tee colors</span></a>
+      <a class="collection-link accent-grape" href="#uttarayan"><strong>Uttarayan</strong><span>{uttarayanTees.length} {uttarayanTees.length === 1 ? 'design' : 'designs'} · 4 tee colors</span></a>
       <a class="collection-link accent-sun" href="#job-humor"><strong>Work &amp; Job Humor</strong><span>{humorTees.length} designs · 4 tee colors</span></a>
     </div>
     <p class="contact-line">2XL is $2 more, 3XL is $4 more. <a href="/custom-tees/">Want something custom?</a></p>
@@ -48,7 +52,9 @@ const humorItems: Item[] = humorTees.map((t) => ({
   {[
     { id: 'folk-art', kicker: 'Collection 1', title: 'Indian Folk Art', items: folkItems,
       intro: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude and printed on black, white, charcoal or military green tees, sizes S to 3XL.' },
-    { id: 'job-humor', kicker: 'Collection 2', title: 'Work & Job Humor', items: humorItems,
+    { id: 'uttarayan', kicker: 'Collection 2', title: 'Uttarayan', items: uttarayanItems,
+      intro: 'Kites, firki and terrace fun from Gujarat\'s kite festival (Makar Sankranti, January 14), drawn in folk-art style. On black, white, charcoal or military green tees, sizes S to 3XL.' },
+    { id: 'job-humor', kicker: 'Collection 3', title: 'Work & Job Humor', items: humorItems,
       intro: 'Witty, sarcastic lines and animal coworkers about meetings, emails and deadlines, for anyone who works for a living. On black, white, charcoal or military green tees, sizes S to 3XL.' },
   ].map((c) => (
     <section class="collection" id={c.id} aria-labelledby={`${c.id}-title`}>

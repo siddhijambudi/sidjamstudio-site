@@ -26,7 +26,7 @@ async function closeMask(m){ // m: Uint8 0/255 single channel
   const tee=new Uint8Array(N*N);{const st=[500*N+500];const Lp=(p)=>(blk[p*3]+blk[p*3+1]+blk[p*3+2])/3;
     while(st.length){const p=st.pop();if(tee[p]||Lp(p)>=70)continue;{const q=p*3,mx=Math.max(blk[q],blk[q+1],blk[q+2]),mn=Math.min(blk[q],blk[q+1],blk[q+2]);if(mx-mn>12)continue;}tee[p]=1;const x=p%N,y=(p/N)|0;
       if(x>0)st.push(p-1);if(x<N-1)st.push(p+1);if(y>0)st.push(p-N);if(y<N-1)st.push(p+N);}}
-  const targets={charcoal:[74,74,78],green:[92,107,75]};
+  const targets={charcoal:[74,74,78],green:[91,103,90]};
   for(const [name,t] of Object.entries(targets)){
     const out=Buffer.alloc(N*N*3);
     for(let p=0;p<N*N;p++){const i=p*3;
