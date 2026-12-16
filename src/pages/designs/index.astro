@@ -18,12 +18,14 @@ const imgUrl = (dir: string, slug: string, color: string) => assetUrl(`images/${
 // Shown next to a tee in the basket and in the order message.
 const COLOR_LABELS: Record<string, string> = { black: 'black', white: 'white', charcoal: 'charcoal', green: 'military green' };
 
-interface Item { slug: string; title: string; tag: string; accent: string; group?: string; colors: readonly string[]; sizes: readonly string[]; imgs: Record<string, string> }
+interface Item { slug: string; title: string; tag: string; accent: string; group?: string; colors: readonly string[]; sizes: readonly string[]; imgs: Record<string, string>; etsyUrl?: string }
 const leadFirst = (lead: string) => [lead, ...HUMOR_COLORS.filter((c) => c !== lead)];
+const etsyLink = (id?: string) => (id ? `https://www.etsy.com/listing/${id}?utm_source=website&utm_campaign=also_on_etsy` : undefined);
 const toFolkItem = (d: (typeof designs)[number]): Item => ({
   slug: d.slug, title: d.title, tag: `${d.art} · ${d.region}`, accent: d.accent,
   colors: leadFirst(d.lead), sizes: SIZES,
   imgs: Object.fromEntries(HUMOR_COLORS.map((c) => [c, imgUrl('designs', d.slug, c)])),
+  etsyUrl: etsyLink(d.etsyId),
 });
 const folkItems = designs.map(toFolkItem);
 const uttarayanItems = uttarayanTees.map(toFolkItem);
@@ -33,6 +35,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
   slug: t.slug, title: t.title, tag: t.tag, accent: groupAccent[t.group], group: t.group,
   colors: leadFirst(t.lead), sizes: HUMOR_SIZES,
   imgs: Object.fromEntries(HUMOR_COLORS.map((c) => [c, imgUrl('humor', t.slug, c)])),
+  etsyUrl: etsyLink(t.etsyId),
 }));
 ---
 <Base title="Tees" description="Original tees from SidJam Studio: Indian folk art redrawn as streetwear, and funny work and job humor tees. Heat-pressed by hand in Fremont, CA.">
@@ -96,7 +99,10 @@ const humorItems: Item[] = humorTees.map((t) => ({
                 </select>
                 <button type="button" class="btn primary small add-basket">Add to basket</button>
               </div>
-              <a class="ask-link" href={whatsappFor(d.title)} rel="noopener" target="_blank">Ask about this tee</a>
+              <div class="card-links">
+                <a class="ask-link" href={whatsappFor(d.title)} rel="noopener" target="_blank">Ask about this tee</a>
+                {d.etsyUrl && <a class="ask-link" href={d.etsyUrl} rel="noopener" target="_blank" aria-label={`${d.title} on Etsy`}>Also on Etsy</a>}
+              </div>
             </div>
           </article>
         ))}

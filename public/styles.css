@@ -493,6 +493,7 @@ nav a[aria-current='page'] { background: none; color: var(--brand); }
 .design-body .tag { color: var(--ink-soft); font-weight: 700; text-transform: none; letter-spacing: 0; font-size: 14px; }
 .design-price small { display: none; }
 .ask-link { color: var(--ink-soft); font-size: 15px; margin-top: 8px; }
+.card-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .size-row label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .size-row { position: relative; }
 .info-card { border: 0; background: var(--paper-2); padding: 28px; }
