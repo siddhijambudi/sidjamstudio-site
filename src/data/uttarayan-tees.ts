@@ -4,4 +4,5 @@ import type { Design } from './designs';
 
 export const uttarayanTees: Design[] = [
   { slug: 'uttarayan-kite-festival', title: 'Uttarayan Kite Festival', art: 'Warli + bandhani kite', region: 'Gujarat', accent: 'sun', lead: 'black' },
+  { slug: 'madhubani-kite-duel', title: 'Madhubani Kite Duel', art: 'Madhubani', region: 'Bihar & Gujarat', accent: 'berry', lead: 'white' },
 ];
