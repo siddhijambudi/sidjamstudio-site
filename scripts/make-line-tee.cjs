@@ -1,5 +1,6 @@
 // Clothesline tee cutouts for the home page (public/images/line/*.webp, 640px, transparent).
-// Usage: node scripts/make-line-tee.cjs <green|charcoal|black|white> <humor-mockup.jpg> <out.webp> <textWidthPx>
+// Usage: node scripts/make-line-tee.cjs <green|charcoal|black|white> <humor-mockup.jpg | artwork.png> <out.webp> <printWidthPx>
+// A .png source is a transparent artwork and is printed as is; a .jpg is a humor mockup whose text gets lifted.
 // Cuts the blank flat-lay black tee out of its scene, recolours it, then lifts the light (cream) text
 // from the humor mockup photo and prints it on the chest.
 const sharp=require('/Users/sid/sidjamstudio-site/node_modules/sharp');
@@ -24,6 +25,9 @@ const N=1000;
     else if(t){const k=0.72+L/55;r=t[0]*k;gg=t[1]*k;b=t[2]*k;}
     out[o]=Math.min(255,r);out[o+1]=Math.min(255,gg);out[o+2]=Math.min(255,b);out[o+3]=soft[p];
     if(al[p]){const x=p%N,y=(p/N)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}}
+  let txt;
+  if(srcF.toLowerCase().endsWith('.png')){txt=await sharp(srcF).png().toBuffer();}
+  else{
   // lift cream text from the mockup: alpha = how much lighter than the local shirt
   const {data:s,info:si}=await sharp(srcF).raw().toBuffer({resolveWithObject:true});
   const bg=await sharp(srcF).blur(25).raw().toBuffer();const SW=si.width,SH=si.height;
@@ -38,7 +42,8 @@ const N=1000;
   let ink=[0,0,0],nk=0;for(let p=0;p<SW*SH;p++)if(A[p]===255){ink[0]+=s[p*3];ink[1]+=s[p*3+1];ink[2]+=s[p*3+2];nk++;}ink=ink.map(v=>Math.round(v/nk));
   if(t!=='white')ink=[236,226,200]; // light inks: keep the clean cream
   const rgba=Buffer.alloc(SW*SH*4);for(let p=0;p<SW*SH;p++){rgba[p*4]=ink[0];rgba[p*4+1]=ink[1];rgba[p*4+2]=ink[2];rgba[p*4+3]=A[p];}
-  const txt=await sharp(rgba,{raw:{width:SW,height:SH,channels:4}}).png().toBuffer();
+  txt=await sharp(rgba,{raw:{width:SW,height:SH,channels:4}}).png().toBuffer();
+  }
   const tw1000=Math.round(+tw*(x1-x0)/640); // textWidthPx is given at the final 640px tee width
   const art=await sharp(txt).trim({threshold:10}).resize({width:tw1000}).png().toBuffer({resolveWithObject:true});
   const cx=(x0+x1)/2, cy=y0+(y1-y0)*0.4;
