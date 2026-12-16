@@ -7,6 +7,7 @@ import { LOCAL_ZIPS, LOCAL_AREA } from '../../data/local-zips';
 import { humorTees, HUMOR_COLORS, HUMOR_SIZES, HUMOR_GROUPS } from '../../data/humor-tees';
 import { uttarayanTees } from '../../data/uttarayan-tees';
 import { patrioticTees } from '../../data/patriotic-tees';
+import { holiTees } from '../../data/holi-tees';
 
 // Add a content hash to each mockup URL so browsers fetch a fresh copy whenever an image changes.
 const assetUrl = (path: string) => {
@@ -30,6 +31,7 @@ const toFolkItem = (d: (typeof designs)[number]): Item => ({
 const folkItems = designs.map(toFolkItem);
 const uttarayanItems = uttarayanTees.map(toFolkItem);
 const patrioticItems = patrioticTees.map(toFolkItem);
+const holiItems = holiTees.map(toFolkItem);
 const groupAccent: Record<string, string> = { animals: 'sun', quotes: 'sky' };
 const humorItems: Item[] = humorTees.map((t) => ({
   slug: t.slug, title: t.title, tag: t.tag, accent: groupAccent[t.group], group: t.group,
@@ -41,13 +43,14 @@ const humorItems: Item[] = humorTees.map((t) => ({
 <Base title="Tees" description="Original tees from SidJam Studio: Indian folk art redrawn as streetwear, and funny work and job humor tees. Heat-pressed by hand in Fremont, CA.">
   <section class="page-head with-mascot">
     <div>
-    <span class="kicker">Four collections, one basket</span>
+    <span class="kicker">Five collections, one basket</span>
     <h1>Tees with something <em>to say.</em></h1>
     <p class="lead">Every tee is ${PRICE} and pressed by hand in Fremont, CA.</p>
     <div class="collection-links">
       <a class="collection-link accent-berry" href="#folk-art"><strong>Indian Folk Art</strong><span>{designs.length} designs · 4 tee colors</span></a>
       <a class="collection-link accent-grape" href="#uttarayan"><strong>Uttarayan</strong><span>{uttarayanTees.length} {uttarayanTees.length === 1 ? 'design' : 'designs'} · 4 tee colors</span></a>
       <a class="collection-link accent-leaf" href="#patriotic"><strong>Patriotic</strong><span>{patrioticTees.length} {patrioticTees.length === 1 ? 'design' : 'designs'} · 4 tee colors</span></a>
+      <a class="collection-link accent-sky" href="#holi"><strong>Holi</strong><span>{holiTees.length} {holiTees.length === 1 ? 'design' : 'designs'} · 4 tee colors</span></a>
       <a class="collection-link accent-sun" href="#job-humor"><strong>Work &amp; Job Humor</strong><span>{humorTees.length} designs · 4 tee colors</span></a>
     </div>
     <p class="contact-line">2XL is $2 more, 3XL is $4 more. <a href="/custom-tees/">Want something custom?</a></p>
@@ -62,7 +65,9 @@ const humorItems: Item[] = humorTees.map((t) => ({
       intro: 'Kites, firki and terrace fun from Gujarat\'s kite festival (Makar Sankranti, January 14), drawn in folk-art style. On black, white, charcoal or military green tees, sizes S to 3XL.' },
     { id: 'patriotic', kicker: 'Collection 3', title: 'Patriotic', items: patrioticItems,
       intro: 'India\'s saffron, white and green with the Ashoka Chakra, drawn in folk-art style for Republic Day, Independence Day and every day. On black, white, charcoal or military green tees, sizes S to 3XL.' },
-    { id: 'job-humor', kicker: 'Collection 4', title: 'Work & Job Humor', items: humorItems,
+    { id: 'holi', kicker: 'Collection 4', title: 'Holi', items: holiItems,
+      intro: 'Gulal, pichkaris and dancing in colour for Holi, the festival of colours, drawn in Warli, Pichhwai, Kalamkari and folk-art style. On black, white, charcoal or military green tees, sizes S to 3XL.' },
+    { id: 'job-humor', kicker: 'Collection 5', title: 'Work & Job Humor', items: humorItems,
       intro: 'Witty, sarcastic lines and animal coworkers about meetings, emails and deadlines, for anyone who works for a living. On black, white, charcoal or military green tees, sizes S to 3XL.' },
   ].map((c) => (
     <section class="collection" id={c.id} aria-labelledby={`${c.id}-title`}>
