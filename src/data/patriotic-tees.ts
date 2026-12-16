@@ -5,4 +5,6 @@ import type { Design } from './designs';
 
 export const patrioticTees: Design[] = [
   { slug: 'tricolor-warli-peacock-mandala', title: 'Tricolor Warli Peacock Mandala', art: 'Warli', region: 'India', accent: 'sun', lead: 'white' },
+  { slug: 'bharat-mata-watercolor-tricolor', title: 'Bharat Mata in Watercolor Tricolor', art: 'Watercolor', region: 'India', accent: 'berry', lead: 'black' },
+  { slug: 'tricolor-watercolor-swoosh', title: 'Saffron, Cream and Sage Swooshes', art: 'Watercolor tricolor', region: 'India', accent: 'leaf', lead: 'charcoal' },
 ];
