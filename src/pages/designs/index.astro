@@ -30,13 +30,16 @@ const toFolkItem = (d: (typeof designs)[number]): Item => ({
   etsyUrl: etsyLink(d.etsyId),
 });
 const folkItems = designs.map(toFolkItem);
-const uttarayanItems = uttarayanTees.map(toFolkItem);
+const uttarayanItems = uttarayanTees.map((d) => ({ ...toFolkItem(d), custom: d.custom }));
 const patrioticItems = patrioticTees.map(toFolkItem);
 const holiItems = holiTees.map(toFolkItem);
 const newYearItems = newYearTees.map((d) => ({ ...toFolkItem(d), custom: d.custom }));
 // Family-name tees: the buyer sends the name first, so these open a ready-made message.
 const FAMILY_TEXT = 'Hi SidJam Studio! We would like New Year family tees.\n\nFamily name on the tee:\nTee color:\nSizes and how many:\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
 const familyWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(FAMILY_TEXT)}`;
+const KITE_TEXT = 'Hi SidJam Studio! We would like matching kite team tees.\n\nFamily or group name on the tee:\nTee color:\nSizes and how many:\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const kiteWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(KITE_TEXT)}`;
+const kiteMail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Kite team tees')}&body=${encodeURIComponent(KITE_TEXT)}`;
 const familyMail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('New Year family tees')}&body=${encodeURIComponent(FAMILY_TEXT)}`;
 const groupAccent: Record<string, string> = { animals: 'sun', quotes: 'sky' };
 const humorItems: Item[] = humorTees.map((t) => ({
@@ -71,7 +74,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
     { id: 'folk-art', kicker: 'Collection 2', title: 'Indian Folk Art', items: folkItems,
       intro: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude and printed on black, white, charcoal or military green tees, sizes S to 3XL.' },
     { id: 'uttarayan', kicker: 'Collection 3', title: 'Uttarayan', items: uttarayanItems,
-      intro: 'Kites, firki and terrace fun from Gujarat\'s kite festival (Makar Sankranti, January 14), drawn in folk-art style. On black, white, charcoal or military green tees, sizes S to 3XL.' },
+      intro: 'Kites, firki and terrace fun from Gujarat\'s kite festival (Makar Sankranti, January 14), drawn in folk-art style, plus matching kite team tees with your own family or group name. For January 14, please order shipped tees by January 5, or by January 9 for pickup in Fremont. On black, white, charcoal or military green tees, sizes S to 3XL.' },
     { id: 'patriotic', kicker: 'Collection 4', title: 'Patriotic', items: patrioticItems,
       intro: 'India\'s saffron, white and green with the Ashoka Chakra, drawn in folk-art style for Republic Day, Independence Day and every day. On black, white, charcoal or military green tees, sizes S to 3XL.' },
     { id: 'holi', kicker: 'Collection 5', title: 'Holi', items: holiItems,
@@ -107,7 +110,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
               </div>
               <span class="design-price">${PRICE}<small> · 2XL ${PRICE + SIZE_EXTRA['2XL']} · 3XL ${PRICE + SIZE_EXTRA['3XL']}</small></span>
               {d.custom ? (
-                <a class="btn primary small" href={familyWa} rel="noopener" target="_blank">Send us your name</a>
+                <a class="btn primary small" href={d.slug.startsWith('kite-') ? kiteWa : familyWa} rel="noopener" target="_blank">Send us your name</a>
               ) : (
               <div class="size-row">
                 <label for={`size-${d.slug}`}>Size</label>
@@ -118,7 +121,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
               </div>
               )}
               <div class="card-links">
-                {d.custom ? <a class="ask-link" href={familyMail}>Or send it by email</a> :
+                {d.custom ? <a class="ask-link" href={d.slug.startsWith('kite-') ? kiteMail : familyMail}>Or send it by email</a> :
                 <a class="ask-link" href={whatsappFor(d.title)} rel="noopener" target="_blank">Ask about this tee</a>}
                 {d.etsyUrl && <a class="ask-link" href={d.etsyUrl} rel="noopener" target="_blank" aria-label={`${d.title} on Etsy`}>Also on Etsy</a>}
               </div>
