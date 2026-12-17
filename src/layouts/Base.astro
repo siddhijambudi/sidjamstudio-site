@@ -1,10 +1,11 @@
 ---
 interface Props {
   title?: string;
+  fullTitle?: string; // used as is, without adding the shop name
   description?: string;
 }
-const { title, description = 'SidJam Studio: original tees heat-pressed by hand in Fremont, CA. Indian folk art streetwear and funny work and job humor tees.' } = Astro.props;
-const fullTitle = title ? `${title} · SidJam Studio` : 'SidJam Studio';
+const { title, fullTitle: exactTitle, description = 'SidJam Studio: original tees heat-pressed by hand in Fremont, CA. Indian folk art streetwear and funny work and job humor tees.' } = Astro.props;
+const fullTitle = exactTitle ?? (title ? `${title} · SidJam Studio` : 'SidJam Studio');
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
 const nav = [
