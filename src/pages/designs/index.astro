@@ -8,6 +8,7 @@ import { humorTees, HUMOR_COLORS, HUMOR_SIZES, HUMOR_GROUPS } from '../../data/h
 import { uttarayanTees } from '../../data/uttarayan-tees';
 import { patrioticTees } from '../../data/patriotic-tees';
 import { holiTees } from '../../data/holi-tees';
+import { newYearTees } from '../../data/new-year-tees';
 
 // Add a content hash to each mockup URL so browsers fetch a fresh copy whenever an image changes.
 const assetUrl = (path: string) => {
@@ -19,7 +20,7 @@ const imgUrl = (dir: string, slug: string, color: string) => assetUrl(`images/${
 // Shown next to a tee in the basket and in the order message.
 const COLOR_LABELS: Record<string, string> = { black: 'black', white: 'white', charcoal: 'charcoal', green: 'military green' };
 
-interface Item { slug: string; title: string; tag: string; accent: string; group?: string; colors: readonly string[]; sizes: readonly string[]; imgs: Record<string, string>; etsyUrl?: string }
+interface Item { slug: string; title: string; tag: string; accent: string; group?: string; colors: readonly string[]; sizes: readonly string[]; imgs: Record<string, string>; etsyUrl?: string; custom?: boolean }
 const leadFirst = (lead: string) => [lead, ...HUMOR_COLORS.filter((c) => c !== lead)];
 const etsyLink = (id?: string) => (id ? `https://www.etsy.com/listing/${id}?utm_source=website&utm_campaign=also_on_etsy` : undefined);
 const toFolkItem = (d: (typeof designs)[number]): Item => ({
@@ -32,6 +33,11 @@ const folkItems = designs.map(toFolkItem);
 const uttarayanItems = uttarayanTees.map(toFolkItem);
 const patrioticItems = patrioticTees.map(toFolkItem);
 const holiItems = holiTees.map(toFolkItem);
+const newYearItems = newYearTees.map((d) => ({ ...toFolkItem(d), custom: d.custom }));
+// Family-name tees: the buyer sends the name first, so these open a ready-made message.
+const FAMILY_TEXT = 'Hi SidJam Studio! We would like New Year family tees.\n\nFamily name on the tee:\nTee color:\nSizes and how many:\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const familyWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(FAMILY_TEXT)}`;
+const familyMail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('New Year family tees')}&body=${encodeURIComponent(FAMILY_TEXT)}`;
 const groupAccent: Record<string, string> = { animals: 'sun', quotes: 'sky' };
 const humorItems: Item[] = humorTees.map((t) => ({
   slug: t.slug, title: t.title, tag: t.tag, accent: groupAccent[t.group], group: t.group,
@@ -43,10 +49,11 @@ const humorItems: Item[] = humorTees.map((t) => ({
 <Base title="Indian folk art t-shirts and funny work tees" description="Original tees from SidJam Studio: Indian folk art redrawn as streetwear, and funny work and job humor tees. Heat-pressed by hand in Fremont, CA.">
   <section class="page-head with-mascot">
     <div>
-    <span class="kicker">Five collections, one basket</span>
+    <span class="kicker">Six collections, one basket</span>
     <h1>Tees with something <em>to say.</em></h1>
     <p class="lead">Every tee is ${PRICE} and pressed by hand in Fremont, CA.</p>
     <div class="collection-links">
+      <a class="collection-link accent-sun" href="#new-year"><strong>New Year</strong><span>{newYearTees.length} designs · 4 tee colors</span></a>
       <a class="collection-link accent-berry" href="#folk-art"><strong>Indian Folk Art</strong><span>{designs.length} designs · 4 tee colors</span></a>
       <a class="collection-link accent-grape" href="#uttarayan"><strong>Uttarayan</strong><span>{uttarayanTees.length} {uttarayanTees.length === 1 ? 'design' : 'designs'} · 4 tee colors</span></a>
       <a class="collection-link accent-leaf" href="#patriotic"><strong>Patriotic</strong><span>{patrioticTees.length} {patrioticTees.length === 1 ? 'design' : 'designs'} · 4 tee colors</span></a>
@@ -59,15 +66,17 @@ const humorItems: Item[] = humorTees.map((t) => ({
   </section>
 
   {[
-    { id: 'folk-art', kicker: 'Collection 1', title: 'Indian Folk Art', items: folkItems,
+    { id: 'new-year', kicker: 'Collection 1', title: 'New Year', items: newYearItems,
+      intro: 'Matching tees for your New Year party, with your own family name, plus two for people who would rather be in bed. Please order shipped tees by December 21 so they arrive in time. On black, white, charcoal or military green tees, sizes S to 3XL.' },
+    { id: 'folk-art', kicker: 'Collection 2', title: 'Indian Folk Art', items: folkItems,
       intro: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude and printed on black, white, charcoal or military green tees, sizes S to 3XL.' },
-    { id: 'uttarayan', kicker: 'Collection 2', title: 'Uttarayan', items: uttarayanItems,
+    { id: 'uttarayan', kicker: 'Collection 3', title: 'Uttarayan', items: uttarayanItems,
       intro: 'Kites, firki and terrace fun from Gujarat\'s kite festival (Makar Sankranti, January 14), drawn in folk-art style. On black, white, charcoal or military green tees, sizes S to 3XL.' },
-    { id: 'patriotic', kicker: 'Collection 3', title: 'Patriotic', items: patrioticItems,
+    { id: 'patriotic', kicker: 'Collection 4', title: 'Patriotic', items: patrioticItems,
       intro: 'India\'s saffron, white and green with the Ashoka Chakra, drawn in folk-art style for Republic Day, Independence Day and every day. On black, white, charcoal or military green tees, sizes S to 3XL.' },
-    { id: 'holi', kicker: 'Collection 4', title: 'Holi', items: holiItems,
+    { id: 'holi', kicker: 'Collection 5', title: 'Holi', items: holiItems,
       intro: 'Gulal, pichkaris and dancing in colour for Holi, the festival of colours, drawn in Warli, Pichhwai, Kalamkari and folk-art style. On black, white, charcoal or military green tees, sizes S to 3XL.' },
-    { id: 'job-humor', kicker: 'Collection 5', title: 'Work & Job Humor', items: humorItems,
+    { id: 'job-humor', kicker: 'Collection 6', title: 'Work & Job Humor', items: humorItems,
       intro: 'Witty, sarcastic lines and animal coworkers about meetings, emails and deadlines, for anyone who works for a living. On black, white, charcoal or military green tees, sizes S to 3XL.' },
   ].map((c) => (
     <section class="collection" id={c.id} aria-labelledby={`${c.id}-title`}>
@@ -97,6 +106,9 @@ const humorItems: Item[] = humorTees.map((t) => ({
                 ))}
               </div>
               <span class="design-price">${PRICE}<small> · 2XL ${PRICE + SIZE_EXTRA['2XL']} · 3XL ${PRICE + SIZE_EXTRA['3XL']}</small></span>
+              {d.custom ? (
+                <a class="btn primary small" href={familyWa} rel="noopener" target="_blank">Send us your name</a>
+              ) : (
               <div class="size-row">
                 <label for={`size-${d.slug}`}>Size</label>
                 <select id={`size-${d.slug}`} class="size-select">
@@ -104,8 +116,10 @@ const humorItems: Item[] = humorTees.map((t) => ({
                 </select>
                 <button type="button" class="btn primary small add-basket">Add to basket</button>
               </div>
+              )}
               <div class="card-links">
-                <a class="ask-link" href={whatsappFor(d.title)} rel="noopener" target="_blank">Ask about this tee</a>
+                {d.custom ? <a class="ask-link" href={familyMail}>Or send it by email</a> :
+                <a class="ask-link" href={whatsappFor(d.title)} rel="noopener" target="_blank">Ask about this tee</a>}
                 {d.etsyUrl && <a class="ask-link" href={d.etsyUrl} rel="noopener" target="_blank" aria-label={`${d.title} on Etsy`}>Also on Etsy</a>}
               </div>
             </div>
@@ -349,7 +363,9 @@ const humorItems: Item[] = humorTees.map((t) => ({
     }
 
     document.querySelectorAll('[data-design]').forEach(function (card) {
-      card.querySelector('.add-basket').addEventListener('click', function () {
+      var add = card.querySelector('.add-basket');
+      if (!add) return; // family-name tees are ordered by message
+      add.addEventListener('click', function () {
         var pressed = card.querySelector('.swatch[aria-pressed="true"]') || card.querySelector('.swatch');
         var key = pressed.getAttribute('data-color');
         var img = card.querySelector('img');
