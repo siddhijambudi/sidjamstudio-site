@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import ExampleTees from '../components/ExampleTees.astro';
+import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, PRICE, SIZE_EXTRA } from '../data/designs';
+
+const ask = 'Hi SidJam Studio,\n\nWe would like matching family shirts.\n\nThe occasion:\nOur family name or words:\nHow many tees, and sizes:\nColors:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Matching family shirts')}&body=${encodeURIComponent(ask)}`;
+const tees = [
+  { slug: 'new-year-family-name', color: 'white', title: 'The Patel Family, 2027', href: '/designs/#new-year', accent: 'sun' },
+  { slug: 'new-year-family-name', color: 'black', title: 'The same tee on black', href: '/designs/#new-year', accent: 'grape' },
+  { slug: 'kite-team-family-name', color: 'charcoal', title: 'The Patel Family, Kite Team 2027', href: '/designs/#uttarayan', accent: 'sky' },
+] as const;
+---
+<Base fullTitle="Matching Family Shirts with Your Name · Fremont, CA · SidJam Studio" description={`Matching family shirts with your family name, made by hand in Fremont, CA. New Year, kite festival, reunions, birthdays and Holi. $${PRICE} a tee, free local pickup.`}>
+  <section class="page-head with-mascot">
+    <div>
+    <span class="kicker">Matching family shirts</span>
+    <h1>One family name. <em>Everyone in the picture.</em></h1>
+    <p class="lead">
+      Matching tees with your family name on them, for New Year, the kite festival, reunions, birthdays and Holi.
+      Send us the name, and we send you a picture of your tee before we make it.
+    </p>
+    <div class="actions">
+      <a class="btn whatsapp" href={wa} rel="noopener" target="_blank">Send us your name</a>
+      <a class="btn primary" href={mailto}>Email us</a>
+    </div>
+    </div>
+    <img class="mascot" src="/images/mascots/who-wants-to-own-this.webp" alt="" width="560" height="560" />
+  </section>
+
+  <section class="pricing-info">
+    <h2 class="section-title">Family tees we make</h2>
+    <ExampleTees tees={tees as any} />
+    <p class="collection-note">Order dates for each holiday are on <a href="/designs/">our shop page</a>.</p>
+  </section>
+
+  <section class="studio-band how-band">
+    <div>
+      <span class="kicker">How it works</span>
+      <h2>Mix sizes and colors. Grandpa gets 3XL, the kids get S.</h2>
+      <p>WhatsApp or call {WHATSAPP_DISPLAY}. We're in Fremont, near Milpitas.</p>
+    </div>
+    <ul class="roadmap">
+      <li><strong>1. Send your family name</strong><span>and how many tees, in which sizes</span></li>
+      <li><strong>2. See your tee first</strong><span>we change it until you like it</span></li>
+      <li><strong>3. Pick up or we deliver</strong><span>free in Fremont and nearby, or shipped in the US</span></li>
+    </ul>
+  </section>
+
+  <section class="pricing-info">
+    <h2 class="section-title">Prices</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Per tee</h3>
+        <p><strong>${PRICE} a tee</strong> with your family name. 2XL is ${PRICE + SIZE_EXTRA['2XL']}, 3XL is ${PRICE + SIZE_EXTRA['3XL']}.</p>
+        <p><strong>10 or more tees: $15 each.</strong></p>
+      </div>
+      <div class="info-card">
+        <h3>Colors and sizes</h3>
+        <p>Black, white, charcoal or military green. Adult sizes S to 3XL. Need kids' sizes? Ask us.</p>
+      </div>
+      <div class="info-card">
+        <h3>Your own idea</h3>
+        <p>A family joke, a nickname for each person, or a reunion date? See <a href="/custom-tees/">custom tees</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

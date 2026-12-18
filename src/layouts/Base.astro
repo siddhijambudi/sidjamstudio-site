@@ -4,7 +4,7 @@ interface Props {
   fullTitle?: string; // used as is, without adding the shop name
   description?: string;
 }
-const { title, fullTitle: exactTitle, description = 'SidJam Studio: original tees heat-pressed by hand in Fremont, CA. Indian folk art streetwear and funny work and job humor tees.' } = Astro.props;
+const { title, fullTitle: exactTitle, description = 'SidJam Studio: made for your special days, right here in Fremont, CA. Festival tees, family name tees and funny tees for work days, pressed by hand.' } = Astro.props;
 const fullTitle = exactTitle ?? (title ? `${title} · SidJam Studio` : 'SidJam Studio');
 const path = Astro.url.pathname;
 const canonical = new URL(path, Astro.site).href;
@@ -37,7 +37,7 @@ const nav = [
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=20261217a" />
+  <link rel="stylesheet" href="/styles.css?v=20261217b" />
 </head>
 <body>
   <!-- Local Christmas banner: shows until end of Dec 20, 2026, then the Etsy sale banner returns -->
@@ -60,7 +60,7 @@ const nav = [
       <img class="brand-badge" src="/images/sj-badge.webp" alt="" width="192" height="192" />
       <span class="brand-copy">
         <strong>SidJam Studio</strong>
-        <small>Tees pressed by hand in Fremont, CA</small>
+        <small>Made for your special days, in Fremont</small>
       </span>
     </a>
     <nav>
@@ -77,7 +77,7 @@ const nav = [
   <footer class="footer">
     <div>
       <strong>SidJam Studio</strong>
-      <p>Indian folk art and job humor tees, pressed by hand in Fremont, CA.</p>
+      <p>Made for your special days, right here in Fremont, CA.</p>
     </div>
     <div class="footer-links">
       <a href="/designs/#new-year">New Year party tees</a>
@@ -86,6 +86,9 @@ const nav = [
       <a href="/designs/#patriotic">Patriotic tees</a>
       <a href="/designs/#holi">Holi festival tees</a>
       <a href="/designs/#job-humor">Work &amp; Job Humor tees</a>
+      <a href="/fremont-custom-t-shirts/">Custom t-shirts in Fremont</a>
+      <a href="/matching-family-shirts/">Matching family shirts</a>
+      <a href="/milpitas-team-shirts/">Team and group shirts in Milpitas</a>
       <a href="/about/">About the studio</a>
       <a href="/privacy/">Privacy</a>
       <a href="mailto:hello@sidjamstudio.com">hello@sidjamstudio.com</a>

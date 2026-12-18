@@ -568,3 +568,4 @@ body:has(.yard) .footer { max-width: none; background: var(--paper); margin-top:
 /* Round SJ folk-art badge in the header */
 .brand-badge { width: 64px; height: 64px; display: block; }
 @media (max-width: 600px) { .brand-badge { width: 54px; height: 54px; } }
+a.design-img { display: block; }

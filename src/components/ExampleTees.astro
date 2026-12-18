@@ -1,0 +1,19 @@
+---
+// Small grid of real tee pictures that link to the shop. Used on the local search pages.
+interface Tee { slug: string; color: 'black' | 'white' | 'charcoal' | 'green'; title: string; href: string; accent?: string }
+const { tees } = Astro.props as { tees: Tee[] };
+const label = { black: 'black', white: 'white', charcoal: 'charcoal', green: 'military green' };
+---
+<div class="design-grid">
+  {tees.map((t) => (
+    <article class={`design-card accent-${t.accent ?? 'sun'}`}>
+      <a class="design-img" href={t.href}>
+        <img src={`/images/designs/${t.slug}-${t.color}.jpg`} alt={`${t.title} on a ${label[t.color]} tee`} loading="lazy" width="1000" height="1000" />
+      </a>
+      <div class="design-body">
+        <h3>{t.title}</h3>
+        <a class="ask-link" href={t.href}>See this tee</a>
+      </div>
+    </article>
+  ))}
+</div>

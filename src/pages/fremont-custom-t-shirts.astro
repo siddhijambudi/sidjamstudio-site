@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import ExampleTees from '../components/ExampleTees.astro';
+import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, PRICE, SIZE_EXTRA } from '../data/designs';
+import { LOCAL_AREA } from '../data/local-zips';
+
+const ask = 'Hi SidJam Studio,\n\nI found you on your Fremont page. I would like custom tees.\n\nMy words or idea:\nHow many tees:\nColors and sizes:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Custom tees in Fremont')}&body=${encodeURIComponent(ask)}`;
+const tees = [
+  { slug: 'new-year-family-name', color: 'white', title: 'Your family name, 2027', href: '/designs/#new-year', accent: 'sun' },
+  { slug: 'madhubani-streetwear', color: 'black', title: 'Madhubani folk art', href: '/designs/#folk-art', accent: 'berry' },
+  { slug: 'kite-team-family-name', color: 'charcoal', title: 'Kite Team 2027, with your name', href: '/designs/#uttarayan', accent: 'sky' },
+] as const;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'LocalBusiness', name: 'SidJam Studio',
+  url: 'https://www.sidjamstudio.com/fremont-custom-t-shirts/', telephone: '+1-408-800-5387', email: CONTACT_EMAIL,
+  description: 'Custom t-shirts designed and heat-pressed by hand in Fremont, California.',
+  areaServed: ['Fremont, CA', 'Newark, CA', 'Union City, CA', 'Milpitas, CA', 'San Jose, CA', 'Santa Clara, CA', 'Sunnyvale, CA', 'Cupertino, CA', 'Campbell, CA'],
+  priceRange: '$15-$24',
+};
+---
+<Base fullTitle="Custom T-Shirts in Fremont, CA · SidJam Studio" description={`Custom t-shirts made by hand in Fremont, CA. Your words, family name or design on a tee from $${PRICE}. Free pickup in Fremont and free delivery to nearby cities.`}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="page-head with-mascot">
+    <div>
+    <span class="kicker">Fremont, California</span>
+    <h1>Custom t-shirts, <em>made right here in Fremont.</em></h1>
+    <p class="lead">
+      We're a small home studio in Fremont, near Milpitas. Send us your words, your family name or your own design.
+      We show you a picture first, then press every tee by hand. Pick it up for free, or we drop it off.
+    </p>
+    <div class="actions">
+      <a class="btn whatsapp" href={wa} rel="noopener" target="_blank">WhatsApp us</a>
+      <a class="btn primary" href={mailto}>Email us</a>
+    </div>
+    </div>
+    <img class="mascot" src="/images/mascots/let-me-think-about-it.webp" alt="" width="560" height="560" />
+  </section>
+
+  <section class="studio-band how-band">
+    <div>
+      <span class="kicker">How it works</span>
+      <h2>Talk to a real person, not a website form.</h2>
+      <p>Message us on WhatsApp or call {WHATSAPP_DISPLAY}. Tell us the date you need them by, and we'll tell you honestly if we can make it.</p>
+    </div>
+    <ul class="roadmap">
+      <li><strong>1. Send your idea</strong><span>words, a name, a photo of what you like, or your own file</span></li>
+      <li><strong>2. See a picture first</strong><span>nothing is pressed until you say yes</span></li>
+      <li><strong>3. Pick up or we deliver</strong><span>free pickup in Fremont, free delivery nearby</span></li>
+    </ul>
+  </section>
+
+  <section class="pricing-info">
+    <h2 class="section-title">Tees we make</h2>
+    <ExampleTees tees={tees as any} />
+    <p class="collection-note">See every design in <a href="/designs/">our shop</a>.</p>
+  </section>
+
+  <section class="pricing-info">
+    <h2 class="section-title">Prices and delivery</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Prices</h3>
+        <p><strong>${PRICE} a tee</strong> for any design in our shop, including tees with your family name. 2XL is ${PRICE + SIZE_EXTRA['2XL']}, 3XL is ${PRICE + SIZE_EXTRA['3XL']}.</p>
+        <p><strong>10 or more tees: $15 each.</strong> Your own words or design: ask us for a quote.</p>
+        <p>Black, white, charcoal or military green, sizes S to 3XL.</p>
+      </div>
+      <div class="info-card">
+        <h3>Free pickup and delivery</h3>
+        <p>Free pickup in Fremont. Free local delivery to {LOCAL_AREA}.</p>
+        <p>Somewhere else? We ship anywhere in the US.</p>
+      </div>
+      <div class="info-card">
+        <h3>Good to know</h3>
+        <p>One tee is fine. You don't need a big order.</p>
+        <p>Please send art you made or have permission to print.</p>
+        <p>Big group? See <a href="/milpitas-team-shirts/">team and group shirts</a> or <a href="/matching-family-shirts/">matching family shirts</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>

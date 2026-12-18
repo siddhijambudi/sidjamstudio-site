@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import ExampleTees from '../components/ExampleTees.astro';
+import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '../data/designs';
+
+const ask = 'Hi SidJam Studio,\n\nWe would like shirts for our group.\n\nOur group and event:\nOur words, logo or design:\nHow many tees, and sizes:\nColors:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Group shirts')}&body=${encodeURIComponent(ask)}`;
+const tees = [
+  { slug: 'warli-holi-circle-dancers', color: 'white', title: 'Warli Holi dancers', href: '/designs/#holi', accent: 'leaf' },
+  { slug: 'thanjavur-dancer', color: 'black', title: 'Thanjavur dancer', href: '/designs/#folk-art', accent: 'berry' },
+  { slug: 'uttarayan-kite-festival', color: 'green', title: 'Uttarayan kite festival', href: '/designs/#uttarayan', accent: 'sky' },
+] as const;
+---
+<Base fullTitle="Team and Group Shirts in Milpitas, Fremont and San Jose · SidJam Studio" description="Matching shirts for dance groups, cultural events, volunteers and sports teams in Milpitas, Fremont and San Jose. $15 a tee for 10 or more, pressed by hand nearby in Fremont.">
+  <section class="page-head with-mascot">
+    <div>
+    <span class="kicker">Milpitas, Fremont and San Jose</span>
+    <h1>Shirts for your whole group, <em>made down the road.</em></h1>
+    <p class="lead">
+      Matching tees for dance groups, cultural events, volunteers, school clubs and sports teams.
+      Our studio is in Fremont, right next to Milpitas, so pickup and delivery are free.
+    </p>
+    <div class="actions">
+      <a class="btn whatsapp" href={wa} rel="noopener" target="_blank">WhatsApp us</a>
+      <a class="btn primary" href={mailto}>Email us</a>
+    </div>
+    </div>
+    <img class="mascot" src="/images/mascots/who-wants-to-own-this.webp" alt="" width="560" height="560" />
+  </section>
+
+  <section class="studio-band how-band">
+    <div>
+      <span class="kicker">How it works</span>
+      <h2>Your group's name, logo or a design of ours.</h2>
+      <p>Tell us your event date. We'll tell you honestly if we can make it in time. WhatsApp or call {WHATSAPP_DISPLAY}.</p>
+    </div>
+    <ul class="roadmap">
+      <li><strong>1. Send your idea</strong><span>your group's name, your logo, or one of our designs</span></li>
+      <li><strong>2. See a picture first</strong><span>on the tee color you picked</span></li>
+      <li><strong>3. Pick up or we deliver</strong><span>free in Milpitas, Fremont and San Jose</span></li>
+    </ul>
+  </section>
+
+  <section class="pricing-info">
+    <h2 class="section-title">Designs groups like</h2>
+    <ExampleTees tees={tees as any} />
+    <p class="collection-note">Or put your own logo or group name on the tee. See <a href="/designs/">all our designs</a>.</p>
+  </section>
+
+  <section class="pricing-info">
+    <h2 class="section-title">Group prices</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Per tee</h3>
+        <p><strong>10 or more tees: $15 each.</strong> Fewer than 10: $20 each for our designs, or ask us for a quote.</p>
+        <p>2XL is $2 more, 3XL is $4 more. Printing on the front and back costs a little more.</p>
+      </div>
+      <div class="info-card">
+        <h3>Colors and sizes</h3>
+        <p>Black, white, charcoal or military green. Adult sizes S to 3XL. Mix sizes and colors in one order.</p>
+      </div>
+      <div class="info-card">
+        <h3>Office team?</h3>
+        <p>For offsites, launches and holiday parties, see our <a href="/team-tees/">funny work team tees</a>.</p>
+      </div>
+    </div>
+  </section>
+</Base>
