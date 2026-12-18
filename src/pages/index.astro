@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { designs, PRICE, WHATSAPP_NUMBER } from '../data/designs';
+import { designs, PRICE, WHATSAPP_NUMBER, CONTACT_EMAIL } from '../data/designs';
 import { humorTees } from '../data/humor-tees';
 import { newYearTees } from '../data/new-year-tees';
 import { uttarayanTees } from '../data/uttarayan-tees';
@@ -35,6 +35,9 @@ const specialDays = [
   { when: 'Any day', name: 'Family reunions', href: '/matching-family-shirts/', tone: 'sun' },
   { when: 'Any day', name: 'Team days', href: '/team-tees/', tone: 'sky' },
 ];
+const YOUR_DESIGN = 'Hi SidJam Studio! I have my own design for tees (attached).\n\nTee color:\nSizes and how many:\nWhen I need them:\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const yourDesignWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(YOUR_DESIGN)}`;
+const yourDesignMail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('My design for tees')}&body=${encodeURIComponent(YOUR_DESIGN)}`;
 const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
 ---
 <Base fullTitle="SidJam Studio: custom tees for your special days, made in Fremont, CA">
@@ -45,7 +48,7 @@ const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
     <div class="yard-copy">
       <h1>Made for your<br /> special days.</h1>
       <p>A small makers' studio in Fremont, CA. We make things for the days you'll remember: festivals, birthdays, reunions and team days. It starts with tees, made by hand.</p>
-      <a class="btn primary" href="/designs/">Shop tees</a> <a class="btn ghost" href="/custom-tees/">Plan your special day</a>
+      <a class="btn primary" href="/designs/">Shop tees</a> <a class="btn ghost" href="/custom-tees/">Send us your design</a>
     </div>
     <div class="line">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q50 92 100 8" vector-effect="non-scaling-stroke" /></svg>
@@ -61,6 +64,23 @@ const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
       <path d="M0 80 Q360 0 760 62 T1440 40 V170 H0Z" fill="#cfe6b4" /><path d="M0 130 Q420 70 820 118 T1440 96 V170 H0Z" fill="#fffcf6" />
     </svg>
     <img class="mascot sit" src="/images/mascots/i-look-busy.webp" alt="" width="423" height="560" />
+  </section>
+
+  <section class="your-design">
+    <div class="yd-text">
+      <span class="tag">Your design, made by us</span>
+      <h2>Got your own design? We'll make it.</h2>
+      <p>A logo, a drawing, a photo, your family name or just an idea. Send it to us and we'll make it into tees, pressed by hand in Fremont.</p>
+      <ol class="yd-steps">
+        <li><b>Send it</b> on WhatsApp or by email. A phone photo is fine.</li>
+        <li><b>See a free preview</b> of your tee before we make anything.</li>
+        <li><b>Say yes</b> and we make it. Pick up in Fremont or we ship it.</li>
+      </ol>
+      <a class="btn primary" href={yourDesignWa} target="_blank" rel="noopener">Send your design on WhatsApp</a>
+      <a class="btn ghost" href={yourDesignMail}>Email it</a>
+      <p class="yd-note">10 or more tees: $15 each. One tee? Ask us.</p>
+    </div>
+    <a class="yd-img" href="/custom-tees/"><img src="/images/designs/kite-team-family-name-white.jpg" alt="A custom family name tee we made" loading="lazy" width="1000" height="1000" /></a>
   </section>
 
   <section class="days">

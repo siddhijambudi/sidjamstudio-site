@@ -600,3 +600,12 @@ a.design-img { display: block; }
 .next p { color: var(--ink-soft); margin: 0 0 10px; }
 .next a { font-weight: 800; color: var(--brand); text-decoration: none; }
 @media (max-width: 640px) { .next-row { grid-template-columns: 1fr; } .day { min-width: 0; flex: 1 1 40%; } .days h2, .grid-title, .next-up h2 { font-size: 26px; } }
+.your-design { display: grid; grid-template-columns: 1.2fr 1fr; gap: 44px; align-items: center; background: #fff; border-radius: 32px; box-shadow: var(--shadow); padding: 40px; margin: 70px 0 0; }
+.your-design .tag { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--brand); }
+.your-design h2 { font-size: 36px; margin: 6px 0 10px; }
+.your-design p { color: var(--ink-soft); font-size: 17px; }
+.yd-steps { margin: 0 0 22px; padding-left: 22px; color: var(--ink); }
+.yd-steps li { margin: 6px 0; }
+.yd-note { font-size: 15px !important; margin: 14px 0 0; }
+.yd-img img { display: block; width: 100%; height: auto; border-radius: 24px; }
+@media (max-width: 760px) { .your-design { grid-template-columns: 1fr; padding: 24px; gap: 20px; } .your-design h2 { font-size: 28px; } .yd-img { order: -1; } .your-design .btn { margin-bottom: 8px; } }
