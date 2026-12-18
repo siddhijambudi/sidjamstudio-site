@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { designs, PRICE } from '../data/designs';
+import { designs, PRICE, WHATSAPP_NUMBER } from '../data/designs';
 import { humorTees } from '../data/humor-tees';
 import { newYearTees } from '../data/new-year-tees';
 import { uttarayanTees } from '../data/uttarayan-tees';
@@ -25,6 +25,16 @@ const collections = [
   { title: 'Tees for Work Days', note: `${humorTees.length} designs`, href: '/designs/#job-humor', img: 'humor/unsubscribe-white', alt: 'Unsubscribe on a white tee' },
   { title: 'Your Own Idea', note: 'Birthdays, reunions, team days', href: '/custom-tees/', img: 'designs/kite-team-family-name-charcoal', alt: 'Custom family name tee' },
 ];
+// Special-days calendar strip (owner 12-18: show the bigger picture, not only tees).
+const specialDays = [
+  { when: 'Jan 1', name: 'New Year', href: '/designs/#new-year', tone: 'sun' },
+  { when: 'Jan 14', name: 'Kite Festival', href: '/designs/#uttarayan', tone: 'sky' },
+  { when: 'Jan 26', name: 'Republic Day', href: '/designs/#patriotic', tone: 'leaf' },
+  { when: 'March', name: 'Holi', href: '/designs/#holi', tone: 'berry' },
+  { when: 'Any day', name: 'Birthdays', href: '/custom-tees/', tone: 'grape' },
+  { when: 'Any day', name: 'Family reunions', href: '/matching-family-shirts/', tone: 'sun' },
+  { when: 'Any day', name: 'Team days', href: '/team-tees/', tone: 'sky' },
+];
 const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
 ---
 <Base fullTitle="SidJam Studio: custom tees for your special days, made in Fremont, CA">
@@ -34,8 +44,8 @@ const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
     <span class="cloud c2" aria-hidden="true"></span>
     <div class="yard-copy">
       <h1>Made for your<br /> special days.</h1>
-      <p>Festival tees, family name tees and funny tees for work days, pressed by hand in Fremont, CA. Every tee is ${PRICE}.</p>
-      <a class="btn primary" href="/designs/">Shop tees</a>
+      <p>A small makers' studio in Fremont, CA. We make things for the days you'll remember: festivals, birthdays, reunions and team days. It starts with tees, made by hand.</p>
+      <a class="btn primary" href="/designs/">Shop tees</a> <a class="btn ghost" href="/custom-tees/">Plan your special day</a>
     </div>
     <div class="line">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q50 92 100 8" vector-effect="non-scaling-stroke" /></svg>
@@ -53,6 +63,17 @@ const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
     <img class="mascot sit" src="/images/mascots/i-look-busy.webp" alt="" width="423" height="560" />
   </section>
 
+  <section class="days">
+    <h2>Every special day, all year</h2>
+    <p class="days-sub">Big festivals and small moments. Here's what's coming up.</p>
+    <div class="days-row">
+      {specialDays.map((d) => (
+        <a class={`day t-${d.tone}`} href={d.href}><b>{d.when}</b><span>{d.name}</span></a>
+      ))}
+    </div>
+  </section>
+
+  <h2 class="grid-title">Shop by collection</h2>
   <section class="calm-grid">
     {collections.map((c) => (
       <a href={c.href}>
@@ -60,6 +81,15 @@ const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
         <h2>{c.title}</h2><span>{c.note}</span>
       </a>
     ))}
+  </section>
+
+  <section class="next-up">
+    <h2>From our studio</h2>
+    <div class="next-row">
+      <div class="next now"><span class="tag">Making now</span><h3>Tees</h3><p>Festival art, your family name, your team's inside joke. Shown to you before we make it.</p><a href="/designs/">Shop tees →</a></div>
+      <div class="next"><span class="tag">Coming next</span><h3>Tote bags and caps</h3><p>The same designs, for the people who don't wear tees.</p></div>
+      <div class="next"><span class="tag">Dreaming up</span><h3>Keepsakes for your day</h3><p>Small custom things for birthdays, festivals and gatherings. Tell us what you'd love to see.</p><a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi SidJam Studio! I would love to see you make: ')}`} target="_blank" rel="noopener">Tell us on WhatsApp →</a></div>
+    </div>
   </section>
 
   <section class="calm-note">

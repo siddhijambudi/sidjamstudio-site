@@ -581,3 +581,22 @@ a.design-img { display: block; }
 .calm-grid h2 { font-size: 23px; margin: 0; }
 .calm-grid span { color: var(--ink-soft); font-size: 15px; }
 @media (max-width: 640px) { .calm-grid { grid-template-columns: 1fr 1fr; gap: 26px 14px; } .calm-grid h2 { font-size: 18px; } .calm-grid span { font-size: 13px; } }
+.days { text-align: center; margin: 70px auto 60px; }
+.days h2, .grid-title, .next-up h2 { font-size: 32px; margin: 0 0 6px; text-align: center; }
+.days-sub { color: var(--ink-soft); margin: 0 0 22px; }
+.days-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.day { display: flex; flex-direction: column; align-items: center; min-width: 120px; padding: 14px 16px; border-radius: 20px; text-decoration: none; color: var(--ink); background: var(--paper-2); border-top: 6px solid var(--sun); transition: transform .2s; }
+.day:hover { transform: translateY(-3px); }
+.day b { font-size: 14px; color: var(--ink-soft); text-transform: uppercase; letter-spacing: .04em; }
+.day span { font-family: var(--serif); font-weight: 700; font-size: 19px; }
+.day.t-sky { border-top-color: var(--sky); } .day.t-leaf { border-top-color: var(--leaf); } .day.t-berry { border-top-color: var(--berry); } .day.t-grape { border-top-color: var(--grape); }
+.grid-title { margin-bottom: 24px; }
+.next-up { margin: 90px auto 0; }
+.next-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+.next { background: var(--paper-2); border-radius: 24px; padding: 24px; }
+.next.now { background: #fff; box-shadow: var(--shadow); }
+.next .tag { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--brand); }
+.next h3 { font-family: var(--serif); font-size: 24px; margin: 6px 0 6px; }
+.next p { color: var(--ink-soft); margin: 0 0 10px; }
+.next a { font-weight: 800; color: var(--brand); text-decoration: none; }
+@media (max-width: 640px) { .next-row { grid-template-columns: 1fr; } .day { min-width: 0; flex: 1 1 40%; } .days h2, .grid-title, .next-up h2 { font-size: 26px; } }
