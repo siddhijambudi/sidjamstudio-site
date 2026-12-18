@@ -23,6 +23,7 @@ const collections = [
   { title: 'Holi', note: `${holiTees.length} designs`, href: '/designs/#holi', img: 'designs/bura-na-mano-holi-hai-white', alt: 'Holi tee' },
   { title: 'India Pride', note: `${patrioticTees.length} designs`, href: '/designs/#patriotic', img: 'designs/tricolor-warli-peacock-mandala-white', alt: 'Tricolor Warli tee' },
   { title: 'Tees for Work Days', note: `${humorTees.length} designs`, href: '/designs/#job-humor', img: 'humor/unsubscribe-white', alt: 'Unsubscribe on a white tee' },
+  { title: 'Aprons & Totes', note: 'Folk art, your name on it', href: '/aprons-totes/', img: 'aprons-totes/apron-chai-apron', alt: 'Chai Club folk art apron' },
   { title: 'Your Own Idea', note: 'Birthdays, reunions, team days', href: '/custom-tees/', img: 'designs/kite-team-family-name-charcoal', alt: 'Custom family name tee' },
 ];
 // Special-days calendar strip (owner 12-18: show the bigger picture, not only tees).
@@ -107,7 +108,7 @@ const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
     <h2>From our studio</h2>
     <div class="next-row">
       <div class="next now"><span class="tag">Making now</span><h3>Tees</h3><p>Festival art, your family name, your team's inside joke. Shown to you before we make it.</p><a href="/designs/">Shop tees →</a></div>
-      <div class="next"><span class="tag">Coming next</span><h3>Tote bags and caps</h3><p>The same designs, for the people who don't wear tees.</p></div>
+      <div class="next"><span class="tag">New</span><h3><a href="/aprons-totes/">Aprons and tote bags</a></h3><p>Our folk art for the kitchen and the market run. Caps come next.</p></div>
       <div class="next"><span class="tag">Dreaming up</span><h3>Keepsakes for your day</h3><p>Small custom things for birthdays, festivals and gatherings. Tell us what you'd love to see.</p><a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi SidJam Studio! I would love to see you make: ')}`} target="_blank" rel="noopener">Tell us on WhatsApp →</a></div>
     </div>
   </section>

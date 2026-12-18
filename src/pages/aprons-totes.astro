@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, ETSY_URL } from '../data/designs';
+import { aprons, totes, APRON_PRICE, TOTE_PRICE } from '../data/aprons-totes';
+
+const ask = (what: string) => `Hi SidJam Studio! I'd like the "${what}".\n\nWords on it (or "same as shown"):\nHow many:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):`;
+const wa = (what: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask(what))}`;
+const mail = (what: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Order: ' + what)}&body=${encodeURIComponent(ask(what))}`;
+---
+<Base fullTitle="Indian Folk Art Aprons & Tote Bags, Personalized · Fremont, CA · SidJam Studio" description={`Black kitchen aprons and natural canvas tote bags with Indian folk art: Madhubani, Warli, Kalamkari, Pichhwai and more. Add any name or words. Aprons $${APRON_PRICE}, totes $${TOTE_PRICE}, made by hand in Fremont, CA.`}>
+  <section class="page-head">
+    <div>
+    <span class="kicker">New: aprons &amp; totes</span>
+    <h1>Folk art for the kitchen <em>and the market run.</em></h1>
+    <p class="lead">
+      Black cotton aprons with our kitchen designs, and natural cream canvas totes with our Indian folk art.
+      Add any name or words, and we send you a picture before we make it.
+    </p>
+    <div class="actions">
+      <a class="btn whatsapp" href={wa('apron or tote')} rel="noopener" target="_blank">Order on WhatsApp</a>
+      <a class="btn primary" href={mail('apron or tote')}>Email us</a>
+    </div>
+    </div>
+  </section>
+
+  <section class="collection" id="aprons" aria-labelledby="aprons-title">
+    <span class="kicker">Black cotton aprons · ${APRON_PRICE}</span>
+    <h2 class="section-title" id="aprons-title">Aprons</h2>
+    <p class="collection-intro">Kitchen designs in folk art, with a name or line you choose. The words shown are only examples: change them to anything you like.</p>
+    <div class="design-grid">
+      {aprons.map((d) => (
+        <article class={`design-card accent-${d.accent}`}>
+          <div class="design-img"><img src={`/images/aprons-totes/${d.slug}.jpg`} alt={`${d.title} folk art apron in black`} loading="lazy" width="1000" height="1000" /></div>
+          <div class="design-body">
+            <span class="tag">{d.art}</span>
+            <h3>{d.title}</h3>
+            <span class="design-price">${APRON_PRICE}<small> · your words included</small></span>
+            <a class="btn primary small" href={wa(d.title + ' apron')} rel="noopener" target="_blank">Order this apron</a>
+            <div class="card-links"><a class="ask-link" href={mail(d.title + ' apron')}>Or order by email</a></div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="collection" id="totes" aria-labelledby="totes-title">
+    <span class="kicker">Natural canvas totes · ${TOTE_PRICE}</span>
+    <h2 class="section-title" id="totes-title">Tote bags</h2>
+    <p class="collection-intro">Our Indian folk art on a natural cream canvas tote. Want a name under the art? Add it free, in a small folk-style nameplate.</p>
+    <div class="design-grid">
+      <article class="design-card accent-sun">
+        <div class="design-img"><img src="/images/aprons-totes/tote-with-name.jpg" alt="Madhubani tote with a family name nameplate" loading="lazy" width="1000" height="1000" /></div>
+        <div class="design-body">
+          <span class="tag">Any design + your name</span>
+          <h3>Add a name</h3>
+          <span class="design-price">${TOTE_PRICE}<small> · name included</small></span>
+          <a class="btn primary small" href={wa('folk art tote with a name')} rel="noopener" target="_blank">Send us the name</a>
+        </div>
+      </article>
+      {totes.map((d) => (
+        <article class={`design-card accent-${d.accent}`}>
+          <div class="design-img"><img src={`/images/aprons-totes/${d.slug}.jpg`} alt={`${d.title} folk art on a natural canvas tote bag`} loading="lazy" width="1000" height="1000" /></div>
+          <div class="design-body">
+            <span class="tag">{d.art}</span>
+            <h3>{d.title} Tote</h3>
+            <span class="design-price">${TOTE_PRICE}</span>
+            <a class="btn primary small" href={wa(d.title + ' tote')} rel="noopener" target="_blank">Order this tote</a>
+            <div class="card-links"><a class="ask-link" href={mail(d.title + ' tote')}>Or order by email</a></div>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="collection-note">Free pickup in Fremont or free delivery nearby. Shipping in the US is added by ZIP code. Questions? WhatsApp or call {WHATSAPP_DISPLAY}. Also on <a href={ETSY_URL} rel="noopener">our Etsy shop</a>.</p>
+  </section>
+</Base>
