@@ -14,23 +14,23 @@ export interface HumorTee {
   title: string;
   tag: string;
   group: (typeof HUMOR_GROUPS)[number]['key'];
-  etsyId: string;
+  etsyId?: string; // left out when the Etsy listing became an apron/tote (2026-12-18)
   lead: (typeof HUMOR_COLORS)[number]; // color shown first
 }
 
 export const humorTees: HumorTee[] = [
   { slug: 'my-boss-wants-me-to-produce-more', title: "My boss wants me to produce more. I can't afford produce.", tag: 'Work humor', group: 'quotes', etsyId: '4627646282', lead: 'green' },
-  { slug: 'i-got-a-2-raise-eggs-got', title: "I got a 2% raise. Eggs got a 20% raise.", tag: 'Work humor', group: 'quotes', etsyId: '4627635783', lead: 'white' },
-  { slug: 'gas-prices-are-premium-my-pay-is', title: "Gas prices are premium. My pay is regular.", tag: 'Work humor', group: 'quotes', etsyId: '4627634723', lead: 'white' },
-  { slug: 'asked-for-a-raise-they-gave-me', title: "Asked for a raise. They gave me a standing desk.", tag: 'Work humor', group: 'quotes', etsyId: '4627634137', lead: 'charcoal' },
-  { slug: 'payroll-is-calculating-my-raise-they-need', title: "Payroll is calculating my raise. They need a magnifying glass.", tag: 'Work humor', group: 'quotes', etsyId: '4627633297', lead: 'green' },
-  { slug: 'the-vending-machine-took-my-dollar-it', title: "The vending machine took my dollar. It earns more than I do.", tag: 'Work humor', group: 'quotes', etsyId: '4626930840', lead: 'green' },
+  { slug: 'i-got-a-2-raise-eggs-got', title: "I got a 2% raise. Eggs got a 20% raise.", tag: 'Work humor', group: 'quotes', lead: 'white' },
+  { slug: 'gas-prices-are-premium-my-pay-is', title: "Gas prices are premium. My pay is regular.", tag: 'Work humor', group: 'quotes', lead: 'white' },
+  { slug: 'asked-for-a-raise-they-gave-me', title: "Asked for a raise. They gave me a standing desk.", tag: 'Work humor', group: 'quotes', lead: 'charcoal' },
+  { slug: 'payroll-is-calculating-my-raise-they-need', title: "Payroll is calculating my raise. They need a magnifying glass.", tag: 'Work humor', group: 'quotes', lead: 'green' },
+  { slug: 'the-vending-machine-took-my-dollar-it', title: "The vending machine took my dollar. It earns more than I do.", tag: 'Work humor', group: 'quotes', lead: 'green' },
   { slug: 'on-company-time', title: "Tomfoolering… On company time.", tag: 'Work humor', group: 'quotes', etsyId: '4626920415', lead: 'green' },
-  { slug: 'do-not-disturb', title: "Hullabalooing… Do not disturb.", tag: 'Work from home', group: 'quotes', etsyId: '4626919463', lead: 'white' },
-  { slug: 'please-hold', title: "Flibbertigibbeting… Please hold.", tag: 'Work from home', group: 'quotes', etsyId: '4626918833', lead: 'charcoal' },
+  { slug: 'do-not-disturb', title: "Hullabalooing… Do not disturb.", tag: 'Work from home', group: 'quotes', lead: 'white' },
+  { slug: 'please-hold', title: "Flibbertigibbeting… Please hold.", tag: 'Work from home', group: 'quotes', lead: 'charcoal' },
   { slug: 'its-a-quick-fix-day-nine', title: "It's a quick fix. Day nine.", tag: 'Capybara', group: 'animals', etsyId: '4624742848', lead: 'charcoal' },
   { slug: 'i-just-saw-this-i-saw-it', title: "I just saw this. I saw it Tuesday.", tag: 'Emu', group: 'animals', etsyId: '4624736397', lead: 'white' },
-  { slug: 'i-punched-the-clock-its-still-ahead', title: "I punched the clock. It's still ahead.", tag: 'Work humor', group: 'quotes', etsyId: '4624735321', lead: 'black' },
+  { slug: 'i-punched-the-clock-its-still-ahead', title: "I punched the clock. It's still ahead.", tag: 'Work humor', group: 'quotes', lead: 'black' },
   { slug: 'feedback-is-a-gift-keep-the-receipt', title: "Feedback is a gift. Keep the receipt.", tag: 'Work humor', group: 'quotes', etsyId: '4623984998', lead: 'white' },
   { slug: 'travel-budget-frozen-now-i-only-travel', title: "Travel budget frozen. Now I only travel to the fridge.", tag: 'Work humor', group: 'quotes', etsyId: '4623977115', lead: 'green' },
   { slug: 'my-camera-isnt-working-neither-am-i', title: "My camera isn't working. Neither am I.", tag: 'Panda', group: 'animals', etsyId: '4623975941', lead: 'green' },

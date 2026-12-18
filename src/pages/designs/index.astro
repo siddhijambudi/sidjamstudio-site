@@ -209,7 +209,8 @@ const humorItems: Item[] = humorTees.map((t) => ({
           </table>
         </div>
         <p>Every tee is ${PRICE} in sizes S to XL, whatever the design or color, from either collection. 2XL and 3XL cost a little more because the bigger blank tees cost us more.
-          Prices are for a front print on a classic crew-neck tee. Front + back prints and custom designs are quoted separately.</p>
+          Prices are for a front print on a classic crew-neck tee. Custom designs are quoted separately.</p>
+        <p><strong>2 for $35:</strong> any 2 tees with a front print, $5 off every pair (the basket does it for you). Want a back print too? $5 more per tee: tell us in your message.</p>
       </div>
       <div class="info-card">
         <h3>Pickup &amp; delivery</h3>
@@ -291,7 +292,9 @@ const humorItems: Item[] = humorTees.map((t) => ({
       return localSet[state.zip] ? 'local' : 'far';
     }
     function itemPrice(it) { return PRICE + (SIZE_EXTRA[it.size] || 0); }
-    function priceFor() { return state.items.reduce(function (s, it) { return s + itemPrice(it); }, 0); }
+    // 2 for $35 (owner 2026-12-18): every pair of tees is $5 off.
+    function pairOff() { return 5 * Math.floor(state.items.length / 2); }
+    function priceFor() { return state.items.reduce(function (s, it) { return s + itemPrice(it); }, 0) - pairOff(); }
     var allBase = function () { return state.items.every(function (it) { return itemPrice(it) === PRICE; }); };
 
     function orderText() {
@@ -304,7 +307,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
         lines.push('Delivery to: ' + (state.address || '').trim().replace(/\s*\n\s*/g, ', ') + ' ' + (state.zip || ''));
         if (zs === 'far') lines.push('(Outside local area – please quote shipping)');
       }
-      var priceLine = n > 1 ? n + ' tees = $' + price : '$' + price;
+      var priceLine = n > 1 ? n + ' tees = $' + price + (pairOff() ? ' (2 for $35)' : '') : '$' + price;
       if (zs === 'local') lines.push('Total: ' + priceLine);
       else lines.push('Tees: ' + priceLine + ' + shipping. Please send the total with shipping.');
       return lines.join('\n');
