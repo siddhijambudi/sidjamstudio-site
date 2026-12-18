@@ -569,3 +569,8 @@ body:has(.yard) .footer { max-width: none; background: var(--paper); margin-top:
 .brand-badge { width: 64px; height: 64px; display: block; }
 @media (max-width: 600px) { .brand-badge { width: 54px; height: 54px; } }
 a.design-img { display: block; }
+.swatch.navy { background: #263148; }
+.swatch.maroon { background: #5c2334; }
+.swatch.red { background: #b21e2c; }
+.swatch.sport-grey { background: #a6a6a8; }
+.swatches { flex-wrap: wrap; }

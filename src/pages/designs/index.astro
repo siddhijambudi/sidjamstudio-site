@@ -18,15 +18,15 @@ const assetUrl = (path: string) => {
 const imgUrl = (dir: string, slug: string, color: string) => assetUrl(`images/${dir}/${slug}-${color}.jpg`);
 
 // Shown next to a tee in the basket and in the order message.
-const COLOR_LABELS: Record<string, string> = { black: 'black', white: 'white', charcoal: 'charcoal', green: 'military green' };
+const COLOR_LABELS: Record<string, string> = { black: 'black', white: 'white', charcoal: 'charcoal', green: 'military green', navy: 'navy', maroon: 'maroon', red: 'red', 'sport-grey': 'sport grey' };
 
 interface Item { slug: string; title: string; tag: string; accent: string; group?: string; colors: readonly string[]; sizes: readonly string[]; imgs: Record<string, string>; etsyUrl?: string; custom?: boolean }
 const leadFirst = (lead: string) => [lead, ...HUMOR_COLORS.filter((c) => c !== lead)];
 const etsyLink = (id?: string) => (id ? `https://www.etsy.com/listing/${id}?utm_source=website&utm_campaign=also_on_etsy` : undefined);
-const toFolkItem = (d: (typeof designs)[number]): Item => ({
+const toFolkItem = (d: (typeof designs)[number] & { colors?: readonly string[] }): Item => ({
   slug: d.slug, title: d.title, tag: `${d.art} · ${d.region}`, accent: d.accent,
-  colors: leadFirst(d.lead), sizes: SIZES,
-  imgs: Object.fromEntries(HUMOR_COLORS.map((c) => [c, imgUrl('designs', d.slug, c)])),
+  colors: [d.lead, ...(d.colors ?? HUMOR_COLORS).filter((c) => c !== d.lead)], sizes: SIZES,
+  imgs: Object.fromEntries((d.colors ?? HUMOR_COLORS).map((c) => [c, imgUrl('designs', d.slug, c)])),
   etsyUrl: etsyLink(d.etsyId),
 });
 const folkItems = designs.map(toFolkItem);
@@ -70,7 +70,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
 
   {[
     { id: 'new-year', kicker: 'Collection 1', title: 'New Year', items: newYearItems,
-      intro: 'Matching tees for your New Year party, with your own family name, plus two for people who would rather be in bed. Please order shipped tees by December 21 so they arrive in time. On black, white, charcoal or military green tees, sizes S to 3XL.' },
+      intro: 'Matching tees for your New Year party, with your own family name, plus two for people who would rather be in bed. Please order shipped tees by December 21 so they arrive in time. On black, white, charcoal, military green, navy, maroon, red or sport grey tees, sizes S to 3XL.' },
     { id: 'folk-art', kicker: 'Collection 2', title: 'Indian Folk Art', items: folkItems,
       intro: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude and printed on black, white, charcoal or military green tees, sizes S to 3XL.' },
     { id: 'uttarayan', kicker: 'Collection 3', title: 'Uttarayan', items: uttarayanItems,
