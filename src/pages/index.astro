@@ -2,6 +2,10 @@
 import Base from '../layouts/Base.astro';
 import { designs, PRICE } from '../data/designs';
 import { humorTees } from '../data/humor-tees';
+import { newYearTees } from '../data/new-year-tees';
+import { uttarayanTees } from '../data/uttarayan-tees';
+import { holiTees } from '../data/holi-tees';
+import { patrioticTees } from '../data/patriotic-tees';
 
 // Tees on the clothesline. t = how far along the line (0 to 1), so each one hangs at the right height.
 const line = [
@@ -10,6 +14,16 @@ const line = [
   { img: 'peacock-feather', alt: 'Peacock Feather folk art tee', to: 'folk-art', t: 0.5, phone: 0.73 },
   { img: 'vending-machine', alt: 'The vending machine took my dollar. It earns more than I do. tee', to: 'job-humor', t: 0.69 },
   { img: 'onam-pookalam', alt: 'Onam Pookalam folk art tee', to: 'folk-art', t: 0.88 },
+];
+// One card per collection on the home page (owner 12-18: two boxes was too few).
+const collections = [
+  { title: 'New Year', note: `${newYearTees.length} designs, your family name too`, href: '/designs/#new-year', img: 'designs/new-year-family-name-red', alt: 'New Year family name tee' },
+  { title: 'Kite Festival', note: `Uttarayan, ${uttarayanTees.length} designs`, href: '/designs/#uttarayan', img: 'designs/stayed-for-the-chikki-black', alt: 'Kite festival tee' },
+  { title: 'Indian Folk Art', note: `${designs.length} designs`, href: '/designs/#folk-art', img: 'designs/madhubani-streetwear-white', alt: 'Madhubani folk art on a white tee' },
+  { title: 'Holi', note: `${holiTees.length} designs`, href: '/designs/#holi', img: 'designs/bura-na-mano-holi-hai-white', alt: 'Holi tee' },
+  { title: 'India Pride', note: `${patrioticTees.length} designs`, href: '/designs/#patriotic', img: 'designs/tricolor-warli-peacock-mandala-white', alt: 'Tricolor Warli tee' },
+  { title: 'Tees for Work Days', note: `${humorTees.length} designs`, href: '/designs/#job-humor', img: 'humor/unsubscribe-white', alt: 'Unsubscribe on a white tee' },
+  { title: 'Your Own Idea', note: 'Birthdays, reunions, team days', href: '/custom-tees/', img: 'designs/kite-team-family-name-charcoal', alt: 'Custom family name tee' },
 ];
 const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
 ---
@@ -39,15 +53,13 @@ const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
     <img class="mascot sit" src="/images/mascots/i-look-busy.webp" alt="" width="423" height="560" />
   </section>
 
-  <section class="calm-pair">
-    <a href="/designs/#folk-art">
-      <img src="/images/designs/madhubani-streetwear-white.jpg" alt="Madhubani folk art on a white tee" loading="lazy" width="1000" height="1000" />
-      <h2>Festival &amp; Folk Art</h2><span>{designs.length} designs</span>
-    </a>
-    <a href="/designs/#job-humor">
-      <img src="/images/humor/unsubscribe-white.jpg" alt="Unsubscribe on a white tee" loading="lazy" width="1000" height="1000" />
-      <h2>Tees for Work Days</h2><span>{humorTees.length} designs</span>
-    </a>
+  <section class="calm-grid">
+    {collections.map((c) => (
+      <a href={c.href}>
+        <img src={`/images/${c.img}.jpg`} alt={c.alt} loading="lazy" width="1000" height="1000" />
+        <h2>{c.title}</h2><span>{c.note}</span>
+      </a>
+    ))}
   </section>
 
   <section class="calm-note">

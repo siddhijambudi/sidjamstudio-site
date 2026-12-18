@@ -23,10 +23,13 @@ const COLOR_LABELS: Record<string, string> = { black: 'black', white: 'white', c
 interface Item { slug: string; title: string; tag: string; accent: string; group?: string; colors: readonly string[]; sizes: readonly string[]; imgs: Record<string, string>; etsyUrl?: string; custom?: boolean }
 const leadFirst = (lead: string) => [lead, ...HUMOR_COLORS.filter((c) => c !== lead)];
 const etsyLink = (id?: string) => (id ? `https://www.etsy.com/listing/${id}?utm_source=website&utm_campaign=also_on_etsy` : undefined);
+// Folk-art tees only in black and white (owner 12-18: the art looks best on those two).
+const FOLK_COLORS = ['black', 'white'] as const;
+const leadOf = (d: { lead: string; colors?: readonly string[] }) => ((d.colors ?? FOLK_COLORS) as readonly string[]).includes(d.lead) ? d.lead : 'black';
 const toFolkItem = (d: (typeof designs)[number] & { colors?: readonly string[] }): Item => ({
   slug: d.slug, title: d.title, tag: `${d.art} · ${d.region}`, accent: d.accent,
-  colors: [d.lead, ...(d.colors ?? HUMOR_COLORS).filter((c) => c !== d.lead)], sizes: SIZES,
-  imgs: Object.fromEntries((d.colors ?? HUMOR_COLORS).map((c) => [c, imgUrl('designs', d.slug, c)])),
+  colors: [leadOf(d), ...(d.colors ?? FOLK_COLORS).filter((c) => c !== leadOf(d))], sizes: SIZES,
+  imgs: Object.fromEntries((d.colors ?? FOLK_COLORS).map((c) => [c, imgUrl('designs', d.slug, c)])),
   etsyUrl: etsyLink(d.etsyId),
 });
 const folkItems = designs.map(toFolkItem);
@@ -72,13 +75,13 @@ const humorItems: Item[] = humorTees.map((t) => ({
     { id: 'new-year', kicker: 'Collection 1', title: 'New Year', items: newYearItems,
       intro: 'Matching tees for your New Year party, with your own family name, plus two for people who would rather be in bed. Please order shipped tees by December 21 so they arrive in time. On black, white, charcoal, military green, navy, maroon, red or sport grey tees, sizes S to 3XL.' },
     { id: 'folk-art', kicker: 'Collection 2', title: 'Indian Folk Art', items: folkItems,
-      intro: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude and printed on black, white, charcoal or military green tees, sizes S to 3XL.' },
+      intro: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude and printed on black or white tees, sizes S to 3XL.' },
     { id: 'uttarayan', kicker: 'Collection 3', title: 'Uttarayan', items: uttarayanItems,
-      intro: 'Kites, firki and terrace fun from Gujarat\'s kite festival (Makar Sankranti, January 14), drawn in folk-art style, plus matching kite team tees with your own family or group name. For January 14, please order shipped tees by January 5, or by January 9 for pickup in Fremont. On black, white, charcoal or military green tees, sizes S to 3XL.' },
+      intro: 'Kites, firki and terrace fun from Gujarat\'s kite festival (Makar Sankranti, January 14), drawn in folk-art style, plus matching kite team tees with your own family or group name. For January 14, please order shipped tees by January 5, or by January 9 for pickup in Fremont. Art tees on black or white; the kite team name tee also comes in charcoal and military green. Sizes S to 3XL.' },
     { id: 'patriotic', kicker: 'Collection 4', title: 'Patriotic', items: patrioticItems,
-      intro: 'India\'s saffron, white and green with the Ashoka Chakra, drawn in folk-art style for Republic Day, Independence Day and every day. On black, white, charcoal or military green tees, sizes S to 3XL.' },
+      intro: 'India\'s saffron, white and green with the Ashoka Chakra, drawn in folk-art style for Republic Day, Independence Day and every day. On black or white tees, sizes S to 3XL.' },
     { id: 'holi', kicker: 'Collection 5', title: 'Holi', items: holiItems,
-      intro: 'Gulal, pichkaris and dancing in colour for Holi, the festival of colours, drawn in Warli, Pichhwai, Kalamkari and folk-art style. On black, white, charcoal or military green tees, sizes S to 3XL.' },
+      intro: 'Gulal, pichkaris and dancing in colour for Holi, the festival of colours, drawn in Warli, Pichhwai, Kalamkari and folk-art style. On black or white tees, sizes S to 3XL.' },
     { id: 'job-humor', kicker: 'Collection 6', title: 'Work & Job Humor', items: humorItems,
       intro: 'Witty, sarcastic lines and animal coworkers about meetings, emails and deadlines, for anyone who works for a living. On black, white, charcoal or military green tees, sizes S to 3XL.' },
   ].map((c) => (
