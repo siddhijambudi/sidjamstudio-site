@@ -38,9 +38,9 @@ const patrioticItems = patrioticTees.map(toFolkItem);
 const holiItems = holiTees.map(toFolkItem);
 const newYearItems = newYearTees.map((d) => ({ ...toFolkItem(d), custom: d.custom }));
 // Family-name tees: the buyer sends the name first, so these open a ready-made message.
-const FAMILY_TEXT = 'Hi SidJam Studio! We would like New Year family tees.\n\nFamily name on the tee:\nTee color:\nSizes and how many:\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const FAMILY_TEXT = 'Hi SidJam Studio! We would like New Year family tees.\n\nFamily name on the tee:\nTee color:\nSizes and how many:\nLocal delivery or shipping (ZIP):\n\nThanks!';
 const familyWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(FAMILY_TEXT)}`;
-const KITE_TEXT = 'Hi SidJam Studio! We would like matching kite team tees.\n\nFamily or group name on the tee:\nTee color:\nSizes and how many:\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const KITE_TEXT = 'Hi SidJam Studio! We would like matching kite team tees.\n\nFamily or group name on the tee:\nTee color:\nSizes and how many:\nLocal delivery or shipping (ZIP):\n\nThanks!';
 const kiteWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(KITE_TEXT)}`;
 const kiteMail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Kite team tees')}&body=${encodeURIComponent(KITE_TEXT)}`;
 const familyMail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('New Year family tees')}&body=${encodeURIComponent(FAMILY_TEXT)}`;
@@ -78,7 +78,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
     { id: 'folk-art', kicker: 'Collection 2', title: 'Indian Folk Art', items: folkItems,
       intro: 'Warli, Madhubani, Pattachitra, Kalamkari and more, redrawn with a streetwear attitude and printed on black or white tees, sizes S to 3XL.' },
     { id: 'uttarayan', kicker: 'Collection 3', title: 'Uttarayan', items: uttarayanItems,
-      intro: 'Kites, firki and terrace fun from Gujarat\'s kite festival (Makar Sankranti, January 14), drawn in folk-art style, plus matching kite team tees with your own family or group name. For January 14, please order shipped tees by January 5, or by January 9 for pickup in Fremont. Art tees on black or white; the kite team name tee also comes in charcoal and military green. Sizes S to 3XL.' },
+      intro: 'Kites, firki and terrace fun from Gujarat\'s kite festival (Makar Sankranti, January 14), drawn in folk-art style, plus matching kite team tees with your own family or group name. For January 14, please order shipped tees by January 5, or by January 9 for local delivery. Art tees on black or white; the kite team name tee also comes in charcoal and military green. Sizes S to 3XL.' },
     { id: 'patriotic', kicker: 'Collection 4', title: 'Patriotic', items: patrioticItems,
       intro: 'India\'s saffron, white and green with the Ashoka Chakra, drawn in folk-art style for Republic Day, Independence Day and every day. On black or white tees, sizes S to 3XL.' },
     { id: 'holi', kicker: 'Collection 5', title: 'Holi', items: holiItems,
@@ -181,7 +181,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
       <span class="kicker">How ordering works</span>
       <h2>Fill your basket, send us the order.</h2>
       <p>
-        Every tee is <strong>${PRICE}</strong> (2XL ${PRICE + SIZE_EXTRA['2XL']}, 3XL ${PRICE + SIZE_EXTRA['3XL']}), with free pickup or
+        Every tee is <strong>${PRICE}</strong> (2XL ${PRICE + SIZE_EXTRA['2XL']}, 3XL ${PRICE + SIZE_EXTRA['3XL']}), with free
         local delivery in {LOCAL_AREA}, CA. Somewhere else? Send the order anyway and we'll quote shipping.
         Front + back prints, custom designs and concept + design cost a little more; we'll quote you.
       </p>
@@ -189,7 +189,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
     <ul class="roadmap">
       <li><strong>1. Add tees to your basket</strong><span>pick the design, color and size</span></li>
       <li><strong>2. Send the order</strong><span>by WhatsApp or email · {WHATSAPP_DISPLAY} (@{WHATSAPP_USERNAME})</span></li>
-      <li><strong>3. Pay and pick up</strong><span>{STRIPE_LINKS.one ? 'pay by card from the basket' : 'we reply with how to pay'} · pickup or local delivery</span></li>
+      <li><strong>3. Pay and we deliver</strong><span>{STRIPE_LINKS.one ? 'pay by card from the basket' : 'we reply with how to pay'} · free local delivery</span></li>
     </ul>
   </section>
 
@@ -213,8 +213,8 @@ const humorItems: Item[] = humorTees.map((t) => ({
         <p><strong>2 for $35:</strong> any 2 tees with a front print, $5 off every pair (the basket does it for you). Want a back print too? $5 more per tee: tell us in your message.</p>
       </div>
       <div class="info-card">
-        <h3>Pickup &amp; delivery</h3>
-        <p><strong>Free</strong> pickup in Fremont, or free delivery to {LOCAL_AREA}. Type your ZIP code in the basket to check.</p>
+        <h3>Free local delivery</h3>
+        <p><strong>Free</strong> delivery to {LOCAL_AREA}. Type your ZIP code in the basket to check.</p>
         <p><strong>Anywhere else:</strong> you can still order. We add shipping based on your ZIP code and message you the total before you pay.</p>
       </div>
       <div class="info-card">
@@ -243,8 +243,7 @@ const humorItems: Item[] = humorTees.map((t) => ({
     <div id="basket-body">
       <fieldset class="basket-field">
         <legend>How you'll get it</legend>
-        <label><input type="radio" name="handoff" value="pickup" checked /> Pickup in Fremont, CA (free)</label>
-        <label><input type="radio" name="handoff" value="delivery" /> Delivery (free in our local area, listed below)</label>
+        <label><input type="radio" name="handoff" value="delivery" checked /> Delivery (free in our local area, listed below)</label>
       </fieldset>
       <p class="basket-note">Free delivery area: {LOCAL_AREA}.</p>
       <div class="basket-field" id="zip-row" hidden>
@@ -274,9 +273,10 @@ const humorItems: Item[] = humorTees.map((t) => ({
 
   <script is:inline define:vars={{ PRICE, SIZE_EXTRA, STRIPE_LINKS, LOCAL_ZIPS, WHATSAPP_NUMBER, CONTACT_EMAIL }}>
     var KEY = 'sidjam-basket-v1';
-    var state = { items: [], code: '', handoff: 'pickup', zip: '', name: '', address: '' };
+    var state = { items: [], code: '', handoff: 'delivery', zip: '', name: '', address: '' };
     function teeCount() { return state.items.length; }
     try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && Array.isArray(saved.items)) state = Object.assign(state, saved); } catch (e) {}
+    state.handoff = 'delivery'; // pickup removed 2026-12-19: free local delivery only
     delete state.etsy; // the old free-text "Etsy tees" box is gone: Etsy designs are now real listings
     function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
     function newCode() { return 'SJ-' + String(Math.floor(1000 + Math.random() * 9000)); }
@@ -302,11 +302,8 @@ const humorItems: Item[] = humorTees.map((t) => ({
       var lines = ['Hi SidJam Studio! New order ' + state.code + (state.name ? ' from ' + state.name : '') + ':', ''];
       state.items.forEach(function (it, i) { lines.push((i + 1) + '. ' + it.title + ' – ' + it.color + ' tee, size ' + it.size + ' ($' + itemPrice(it) + ')'); });
       lines.push('');
-      if (state.handoff === 'pickup') lines.push('Pickup in Fremont');
-      else {
-        lines.push('Delivery to: ' + (state.address || '').trim().replace(/\s*\n\s*/g, ', ') + ' ' + (state.zip || ''));
-        if (zs === 'far') lines.push('(Outside local area – please quote shipping)');
-      }
+      lines.push('Delivery to: ' + (state.address || '').trim().replace(/\s*\n\s*/g, ', ') + ' ' + (state.zip || ''));
+      if (zs === 'far') lines.push('(Outside local area – please quote shipping)');
       var priceLine = n > 1 ? n + ' tees = $' + price + (pairOff() ? ' (2 for $35)' : '') : '$' + price;
       if (zs === 'local') lines.push('Total: ' + priceLine);
       else lines.push('Tees: ' + priceLine + ' + shipping. Please send the total with shipping.');

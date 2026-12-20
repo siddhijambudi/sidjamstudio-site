@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ExampleTees from '../components/ExampleTees.astro';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from '../data/designs';
 
-const ask = 'Hi SidJam Studio,\n\nWe would like shirts for our group.\n\nOur group and event:\nOur words, logo or design:\nHow many tees, and sizes:\nColors:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const ask = 'Hi SidJam Studio,\n\nWe would like shirts for our group.\n\nOur group and event:\nOur words, logo or design:\nHow many tees, and sizes:\nColors:\nNeeded by (date):\nLocal delivery or shipping (ZIP):\n\nThanks!';
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
 const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Group shirts')}&body=${encodeURIComponent(ask)}`;
 const tees = [
@@ -19,7 +19,7 @@ const tees = [
     <h1>Shirts for your whole group, <em>made down the road.</em></h1>
     <p class="lead">
       Matching tees for dance groups, cultural events, volunteers, school clubs and sports teams.
-      Our studio is in Fremont, right next to Milpitas, so pickup and delivery are free.
+      Our studio is in Fremont, right next to Milpitas, so delivery is free.
     </p>
     <div class="actions">
       <a class="btn whatsapp" href={wa} rel="noopener" target="_blank">WhatsApp us</a>
@@ -38,7 +38,7 @@ const tees = [
     <ul class="roadmap">
       <li><strong>1. Send your idea</strong><span>your group's name, your logo, or one of our designs</span></li>
       <li><strong>2. See a picture first</strong><span>on the tee color you picked</span></li>
-      <li><strong>3. Pick up or we deliver</strong><span>free in Milpitas, Fremont and San Jose</span></li>
+      <li><strong>3. We deliver</strong><span>free in Milpitas, Fremont and San Jose</span></li>
     </ul>
   </section>
 

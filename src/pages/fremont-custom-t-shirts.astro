@@ -4,7 +4,7 @@ import ExampleTees from '../components/ExampleTees.astro';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, PRICE, SIZE_EXTRA } from '../data/designs';
 import { LOCAL_AREA } from '../data/local-zips';
 
-const ask = 'Hi SidJam Studio,\n\nI found you on your Fremont page. I would like custom tees.\n\nMy words or idea:\nHow many tees:\nColors and sizes:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const ask = 'Hi SidJam Studio,\n\nI found you on your Fremont page. I would like custom tees.\n\nMy words or idea:\nHow many tees:\nColors and sizes:\nNeeded by (date):\nLocal delivery or shipping (ZIP):\n\nThanks!';
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
 const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Custom tees in Fremont')}&body=${encodeURIComponent(ask)}`;
 const tees = [
@@ -20,7 +20,7 @@ const ld = {
   priceRange: '$15-$24',
 };
 ---
-<Base fullTitle="Custom T-Shirts in Fremont, CA · SidJam Studio" description={`Custom t-shirts made by hand in Fremont, CA. Your words, family name or design on a tee from $${PRICE}. Free pickup in Fremont and free delivery to nearby cities.`}>
+<Base fullTitle="Custom T-Shirts in Fremont, CA · SidJam Studio" description={`Custom t-shirts made by hand in Fremont, CA. Your words, family name or design on a tee from $${PRICE}. Free delivery in Fremont and nearby cities.`}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <section class="page-head with-mascot">
     <div>
@@ -47,7 +47,7 @@ const ld = {
     <ul class="roadmap">
       <li><strong>1. Send your idea</strong><span>words, a name, a photo of what you like, or your own file</span></li>
       <li><strong>2. See a picture first</strong><span>nothing is pressed until you say yes</span></li>
-      <li><strong>3. Pick up or we deliver</strong><span>free pickup in Fremont, free delivery nearby</span></li>
+      <li><strong>3. We deliver</strong><span>free delivery in Fremont and nearby</span></li>
     </ul>
   </section>
 
@@ -67,8 +67,8 @@ const ld = {
         <p>Black, white, charcoal or military green, sizes S to 3XL.</p>
       </div>
       <div class="info-card">
-        <h3>Free pickup and delivery</h3>
-        <p>Free pickup in Fremont. Free local delivery to {LOCAL_AREA}.</p>
+        <h3>Free local delivery</h3>
+        <p>Free local delivery to {LOCAL_AREA}.</p>
         <p>Somewhere else? We ship anywhere in the US.</p>
       </div>
       <div class="info-card">

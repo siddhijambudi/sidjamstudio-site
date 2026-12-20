@@ -2,9 +2,9 @@
 import Base from '../layouts/Base.astro';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, WHATSAPP_USERNAME } from '../data/designs';
 
-const ask = 'Hi SidJam Studio,\n\nI would like custom tees.\n\nThe occasion:\nOur words or idea:\nHow many tees:\nColors and sizes:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const ask = 'Hi SidJam Studio,\n\nI would like custom tees.\n\nThe occasion:\nOur words or idea:\nHow many tees:\nColors and sizes:\nNeeded by (date):\nLocal delivery or shipping (ZIP):\n\nThanks!';
 const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Custom tees')}&body=${encodeURIComponent(ask)}`;
-const artAsk = 'Hi SidJam Studio,\n\nMy design is attached. I made it or have permission to print it.\n\nHow many tees:\nColors and sizes:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const artAsk = 'Hi SidJam Studio,\n\nMy design is attached. I made it or have permission to print it.\n\nHow many tees:\nColors and sizes:\nNeeded by (date):\nLocal delivery or shipping (ZIP):\n\nThanks!';
 const artMailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('My design for custom tees')}&body=${encodeURIComponent(artAsk)}`;
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
 ---
@@ -34,7 +34,7 @@ const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
     <ul class="roadmap">
       <li><strong>1. Send the idea</strong><span>your words, a family joke or a theme</span></li>
       <li><strong>2. See a proof</strong><span>nothing is printed until you say yes</span></li>
-      <li><strong>3. We press and deliver</strong><span>free pickup in Fremont, free local delivery, or shipped in the US</span></li>
+      <li><strong>3. We press and deliver</strong><span>free local delivery, or shipped in the US</span></li>
     </ul>
   </section>
 

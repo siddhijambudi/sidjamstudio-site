@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ExampleTees from '../components/ExampleTees.astro';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, PRICE, SIZE_EXTRA } from '../data/designs';
 
-const ask = 'Hi SidJam Studio,\n\nWe would like matching family shirts.\n\nThe occasion:\nOur family name or words:\nHow many tees, and sizes:\nColors:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const ask = 'Hi SidJam Studio,\n\nWe would like matching family shirts.\n\nThe occasion:\nOur family name or words:\nHow many tees, and sizes:\nColors:\nNeeded by (date):\nLocal delivery or shipping (ZIP):\n\nThanks!';
 const wa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask)}`;
 const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Matching family shirts')}&body=${encodeURIComponent(ask)}`;
 const tees = [
@@ -12,7 +12,7 @@ const tees = [
   { slug: 'kite-team-family-name', color: 'charcoal', title: 'The Desai Family, Kite Team 2027', href: '/designs/#uttarayan', accent: 'sky' },
 ] as const;
 ---
-<Base fullTitle="Matching Family Shirts with Your Name · Fremont, CA · SidJam Studio" description={`Matching family shirts with your family name, made by hand in Fremont, CA. New Year, kite festival, reunions, birthdays and Holi. $${PRICE} a tee, free local pickup.`}>
+<Base fullTitle="Matching Family Shirts with Your Name · Fremont, CA · SidJam Studio" description={`Matching family shirts with your family name, made by hand in Fremont, CA. New Year, kite festival, reunions, birthdays and Holi. $${PRICE} a tee, free local delivery.`}>
   <section class="page-head with-mascot">
     <div>
     <span class="kicker">Matching family shirts</span>
@@ -44,7 +44,7 @@ const tees = [
     <ul class="roadmap">
       <li><strong>1. Send your family name</strong><span>and how many tees, in which sizes</span></li>
       <li><strong>2. See your tee first</strong><span>we change it until you like it</span></li>
-      <li><strong>3. Pick up or we deliver</strong><span>free in Fremont and nearby, or shipped in the US</span></li>
+      <li><strong>3. We deliver</strong><span>free in Fremont and nearby, or shipped in the US</span></li>
     </ul>
   </section>
 

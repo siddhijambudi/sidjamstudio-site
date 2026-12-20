@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER, WHATSAPP_DISPLAY, ETSY_URL } from '../data/designs';
 import { aprons, totes, APRON_PRICE, TOTE_PRICE } from '../data/aprons-totes';
 
-const ask = (what: string) => `Hi SidJam Studio! I'd like the "${what}".\n\nWords on it (or "same as shown"):\nHow many:\nNeeded by (date):\nPickup, local delivery or shipping (ZIP):`;
+const ask = (what: string) => `Hi SidJam Studio! I'd like the "${what}".\n\nWords on it (or "same as shown"):\nHow many:\nNeeded by (date):\nLocal delivery or shipping (ZIP):`;
 const wa = (what: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ask(what))}`;
 const mail = (what: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Order: ' + what)}&body=${encodeURIComponent(ask(what))}`;
 ---
@@ -70,6 +70,6 @@ const mail = (what: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURICompo
         </article>
       ))}
     </div>
-    <p class="collection-note">Free pickup in Fremont or free delivery nearby. Shipping in the US is added by ZIP code. Questions? WhatsApp or call {WHATSAPP_DISPLAY}. Also on <a href={ETSY_URL} rel="noopener">our Etsy shop</a>.</p>
+    <p class="collection-note">Free local delivery around Fremont. Shipping in the US is added by ZIP code. Questions? WhatsApp or call {WHATSAPP_DISPLAY}. Also on <a href={ETSY_URL} rel="noopener">our Etsy shop</a>.</p>
   </section>
 </Base>

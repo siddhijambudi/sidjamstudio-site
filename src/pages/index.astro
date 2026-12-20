@@ -36,7 +36,7 @@ const specialDays = [
   { when: 'Any day', name: 'Family reunions', href: '/matching-family-shirts/', tone: 'sun' },
   { when: 'Any day', name: 'Team days', href: '/team-tees/', tone: 'sky' },
 ];
-const YOUR_DESIGN = 'Hi SidJam Studio! I have my own design for tees (attached).\n\nTee color:\nSizes and how many:\nWhen I need them:\nPickup, local delivery or shipping (ZIP):\n\nThanks!';
+const YOUR_DESIGN = 'Hi SidJam Studio! I have my own design for tees (attached).\n\nTee color:\nSizes and how many:\nWhen I need them:\nLocal delivery or shipping (ZIP):\n\nThanks!';
 const yourDesignWa = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(YOUR_DESIGN)}`;
 const yourDesignMail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('My design for tees')}&body=${encodeURIComponent(YOUR_DESIGN)}`;
 const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
@@ -75,7 +75,7 @@ const sag = (t: number) => (8 + 2 * t * (1 - t) * 84).toFixed(1);
       <ol class="yd-steps">
         <li><b>Send it</b> on WhatsApp or by email. A phone photo is fine.</li>
         <li><b>See a free preview</b> of your tee before we make anything.</li>
-        <li><b>Say yes</b> and we make it. Pick up in Fremont or we ship it.</li>
+        <li><b>Say yes</b> and we make it. We deliver free around Fremont or ship it.</li>
       </ol>
       <a class="btn primary" href={yourDesignWa} target="_blank" rel="noopener">Send your design on WhatsApp</a>
       <a class="btn ghost" href={yourDesignMail}>Email it</a>

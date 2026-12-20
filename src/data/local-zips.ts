@@ -1,4 +1,4 @@
-// Free local pickup / delivery area. Anywhere else gets a shipping quote.
+// Free local delivery area. Anywhere else gets a shipping quote.
 // Orders from these ZIPs get free delivery at the regular $20-per-tee price; anywhere else gets a shipping quote.
 export const LOCAL_AREA = 'Fremont, Newark, Union City, Milpitas, San Jose (except the far south), Santa Clara, Sunnyvale, Cupertino and Campbell';
 export const LOCAL_ZIPS: string[] = [
