@@ -41,21 +41,6 @@ const nav = [
   <link rel="stylesheet" href="/styles.css?v=20261218d" />
 </head>
 <body>
-  <!-- Local Christmas banner: shows until end of Dec 20, 2026, then the Etsy sale banner returns -->
-  <a id="xmas-banner" href="/designs/" class="promo">
-    🎄 Near Fremont? Order by Sunday, Dec 20 for free local delivery before Christmas. Shop tees →
-  </a>
-  <!-- Etsy sale banner: shows Dec 11-31, 2026 only (owner 2026-12-09) -->
-  <a id="sale-banner" href="https://www.etsy.com/shop/SidJamStudio?utm_source=website&utm_campaign=sale15" rel="noopener" target="_blank" class="promo">
-    15% off every tee in our Etsy shop, Dec 11–31. No code needed. Shop now →
-  </a>
-  <script is:inline>
-    (function () {
-      var now = new Date(), start = new Date(2026, 11, 11), end = new Date(2027, 0, 1);
-      if (now < new Date(2026, 11, 21)) { document.getElementById("xmas-banner").style.display = "block"; return; }
-      if (now >= start && now < end) document.getElementById("sale-banner").style.display = "block";
-    })();
-  </script>
   <header class="topbar">
     <a class="brand" href="/" aria-label="SidJam Studio home">
       <img class="brand-badge" src="/images/sj-badge.webp" alt="" width="192" height="192" />
